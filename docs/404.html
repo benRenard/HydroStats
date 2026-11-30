@@ -52,12 +52,37 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 
 
 
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -159,9 +184,15 @@
 <li class="chapter" data-level="6.1" data-path="annexes.html"><a href="annexes.html#annexe:distributions"><i class="fa fa-check"></i><b>6.1</b> Distributions usuelles</a>
 <ul>
 <li class="chapter" data-level="6.1.1" data-path="annexes.html"><a href="annexes.html#distribution-de-bernoulli"><i class="fa fa-check"></i><b>6.1.1</b> Distribution de Bernoulli</a></li>
-<li class="chapter" data-level="6.1.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale"><i class="fa fa-check"></i><b>6.1.2</b> Distribution Binomiale</a></li>
+<li class="chapter" data-level="6.1.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale"><i class="fa fa-check"></i><b>6.1.2</b> Distribution binomiale</a></li>
 <li class="chapter" data-level="6.1.3" data-path="annexes.html"><a href="annexes.html#distribution-de-poisson"><i class="fa fa-check"></i><b>6.1.3</b> Distribution de Poisson</a></li>
-<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.4</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
+<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#distribution-uniforme"><i class="fa fa-check"></i><b>6.1.4</b> Distribution uniforme</a></li>
+<li class="chapter" data-level="6.1.5" data-path="annexes.html"><a href="annexes.html#distribution-normale"><i class="fa fa-check"></i><b>6.1.5</b> Distribution normale</a></li>
+<li class="chapter" data-level="6.1.6" data-path="annexes.html"><a href="annexes.html#distribution-log-normale"><i class="fa fa-check"></i><b>6.1.6</b> Distribution log-normale</a></li>
+<li class="chapter" data-level="6.1.7" data-path="annexes.html"><a href="annexes.html#distribution-exponentielle"><i class="fa fa-check"></i><b>6.1.7</b> Distribution exponentielle</a></li>
+<li class="chapter" data-level="6.1.8" data-path="annexes.html"><a href="annexes.html#distribution-de-gumbel"><i class="fa fa-check"></i><b>6.1.8</b> Distribution de Gumbel</a></li>
+<li class="chapter" data-level="6.1.9" data-path="annexes.html"><a href="annexes.html#distribution-de-pareto-généralisée-gpd"><i class="fa fa-check"></i><b>6.1.9</b> Distribution de Pareto généralisée (GPD)</a></li>
+<li class="chapter" data-level="6.1.10" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.10</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
 </ul></li>
 <li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a></li>
 <li class="chapter" data-level="6.3" data-path="annexes.html"><a href="annexes.html#annexe:tests"><i class="fa fa-check"></i><b>6.3</b> Tests statistiques</a></li>
@@ -231,7 +262,7 @@ gitbook.start({
     "link": null,
     "text": null
   },
-  "download": ["_main.pdf", "_main.epub"],
+  "download": ["_main.pdf"],
   "search": {
     "engine": "fuse",
     "options": null

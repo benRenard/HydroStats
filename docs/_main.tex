@@ -1139,7 +1139,7 @@ Var(X)&=p(1-p)
 
 \FloatBarrier
 
-\subsection{Distribution Binomiale}\label{distribution-binomiale}
+\subsection{Distribution binomiale}\label{distribution-binomiale}
 
 Utilisée pour une variable aléatoire discrète \(X\) prenant des valeurs entières, et représentant le nombre de succès enregistrés au cours de \(n\) expériences de Bernoulli indépendantes.
 
@@ -1219,15 +1219,331 @@ Var(X)&=\tau
 
 \FloatBarrier
 
+\subsection{Distribution uniforme}\label{distribution-uniforme}
+
+Utilisée pour une variable aléatoire réelle \(X\) bornée (inférieurement et supérieurement).
+
+\textbf{Notation} : \(X \sim U(a,b)\)
+
+\textbf{Paramètres}~: Borne inférieure \(a\), Borne supérieure \(b>a\)
+
+\textbf{Densité de probabilité}
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{b-a} &\text{ si } a \leq x \leq b \\
+0 &\text{ sinon}
+\end{cases}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0  &\text{ si } x<a \\
+\frac{x-a}{b-a}  &\text{ si } a \leq x \leq b \\
+1  &\text{ si } x>b \\
+\end{cases}
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= a+(b-a)p
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=\frac{a+b}{2}\\
+Var(X)&=\frac{(b-a)^2}{12}
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/unif-1} 
+
+}
+
+\caption{Illustration de la loi uniforme}\label{fig:unif}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution normale}\label{distribution-normale}
+
+Utilisée pour une variable aléatoire réelle \(X\).
+
+\textbf{Notation} : \(X \sim \mathcal{N}(\mu,\sigma)\)
+
+\textbf{Paramètres}~: moyenne \(\mu\) (parfois appelé paramètre de position) et écart-type \(\sigma>0\) (parfois appelé paramètre d'échelle).
+
+\textbf{Densité de probabilité}
+
+\begin{align*}
+f(x)= \frac{1}{\sqrt{2\pi}\sigma}\exp \left( -\frac{(x-\mu)^2}{2\sigma^2}\right)
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= \int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d'expression analytique)}
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= F^{-1}(p) \text{ (pas d'expression analytique)}
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=\mu \\
+Var(X)&=\sigma^2
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/normale-1} 
+
+}
+
+\caption{Illustration de la loi normale}\label{fig:normale}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution log-normale}\label{distribution-log-normale}
+
+Utilisée pour une variable aléatoire réelle \(X\) strictement positive. Appelée aussi loi de Galton.
+
+\textbf{Notation} : \(X \sim \mathcal{LN}(\mu,\sigma)\)
+
+\textbf{Paramètres}~: log-moyenne \(\mu\) (correspondant à l'espérance de \(\log(X)\)) et log-écart-type \(\sigma>0\) (correspondant à l'écart-type de \(\log(X)\)).
+
+\textbf{Densité de probabilité}
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{x\sqrt{2\pi}\sigma}\exp \left( -\frac{(\log(x)-\mu)^2}{2\sigma^2}\right) &\text{ si } x > 0 \\
+& 0\text{ sinon}
+\end{cases}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= \int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d'expression analytique)}
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= F^{-1}(p) \text{ (pas d'expression analytique)}
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=\exp(\mu+\sigma^2/2) \\
+Var(X)&=[\exp(\sigma^2)-1]\exp(2\mu+\sigma^2)
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/lognormale-1} 
+
+}
+
+\caption{Illustration de la loi log-normale}\label{fig:lognormale}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution exponentielle}\label{distribution-exponentielle}
+
+Utilisée pour une variable aléatoire réelle \(X\) bornée inférieurement.
+
+\textbf{Notation} : \(X \sim Exp(x_0,\lambda)\)
+
+\textbf{Paramètres}~: Seuil \(x_0\) et paramètre de forme \(\lambda>0\).
+
+\textbf{Densité de probabilité}
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+& 0 \text{ si } x < x_0 \\
+& \frac{1}{\lambda}\exp \left( -\frac{x-x_0}{\lambda} \right)  \text{ sinon}
+\end{cases}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0 &\text{ si } x < x_0 \\ 
+1-\exp \left( -\frac{x-x_0}{\lambda} \right)  &\text{ sinon} 
+\end{cases}
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= x_0-\lambda \log(1-p)
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&= x_0 +  \lambda  \\
+Var(X)&=\lambda^2
+\end{align*}
+
+\textbf{Remarque 1}~: on trouve fréquemment une loi exponentielle à un seul paramètre~: il s'agit de la loi ci-dessus avec un seuil \(x_0=0\).
+
+\textbf{Remarque 2}~: on trouve également une paramétrisation différente, où \(\lambda\) est remplacé par \(\lambda^*=\frac{1}{\lambda}\). Dans ce cas, \(\lambda^*\) est appelé le paramètre d'intensité.
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/expo-1} 
+
+}
+
+\caption{Illustration de la loi exponentielle}\label{fig:expo}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution de Gumbel}\label{distribution-de-gumbel}
+
+Utilisée pour une variable aléatoire réelle \(X\).
+
+\textbf{Notation} : \(X \sim Gu(\mu,\lambda)\)
+
+\textbf{Paramètres}~: paramètre de position \(\mu\), paramètre d'échelle \(\lambda>0\).
+
+\textbf{Densité de probabilité}
+
+\begin{align*}
+f(x)= \frac{1}{\lambda}\exp \left( -\frac{x-\mu}{\lambda} -\exp \left( -\frac{x-\mu}{\lambda} \right) \right)
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= \exp \left( - \exp \left( -\frac{x-\mu}{\lambda} \right) \right)
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= \mu- \lambda \log(-\log(p))
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=\mu + \gamma \lambda, \gamma \approx 0.5772 \text{ (constante d'Euler-Mascheroni)}\\
+Var(X)&=\frac{\pi^2}{6}\lambda^2
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/Gumbel-1} 
+
+}
+
+\caption{Illustration de la loi de Gumbel}\label{fig:Gumbel}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution de Pareto généralisée (GPD)}\label{distribution-de-pareto-guxe9nuxe9ralisuxe9e-gpd}
+
+Utilisée pour une variable aléatoire réelle \(X\) bornée inférieurement.
+
+\textbf{Notation} : \(X \sim GPD(x_0,\lambda,\xi)\)
+
+\textbf{Paramètres}~: seuil \(x_0\), paramètre d'échelle \(\lambda>0\), paramètre de forme \(\xi \neq 0\)
+
+\textbf{Densité de probabilité}
+
+Soit \(z=1-\frac{\xi(x-x_0)}{\lambda}\)
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{\lambda} z^{\frac{1}{\xi}-1} &\text{ si } z > 0 \text{ et } x>x_0 \\
+0 &\text{ sinon}
+\end{cases}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0  &\text{ si } x<x_0 \\
+1  &\text{ si } z \leq 0  \\
+1 - z^{\frac{1}{\xi}} &\text{ sinon }
+\end{cases}
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= x_0 +\frac{\lambda}{\xi} \left( 1-(1-p)^\xi \right)
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=x_0 + \frac{\lambda}{1+\xi} \text{ (existe seulement si } \xi> -1 \text{)}\\
+Var(X)&=\frac{\lambda^2}{(1+\xi)^2(1+2\xi)} \text{ (existe seulement si } \xi> -\frac{1}{2} \text{)}
+\end{align*}
+
+\textbf{Remarque 1}~: quand \(\xi \to 0\), la loi \(GPD(x_0,\lambda,\xi)\) tend vers une loi exponentielle \(Exp(x_0,\lambda)\).
+
+\textbf{Remarque 2}~: on trouve fréquemment (page wikipédia, packages R etc.) une paramétrisation où \(\xi\) est remplacé par \(\xi^*=-\xi\).
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/GPD-1} 
+
+}
+
+\caption{Illustration de la loi GPD}\label{fig:GPD}
+\end{figure}
+
+\FloatBarrier
+
 \subsection{Distribution généralisée des valeurs extrêmes (GEV)}\label{distribution-guxe9nuxe9ralisuxe9e-des-valeurs-extruxeames-gev}
 
-Utilisée pour une variable aléatoire réelle \(Y\).
+Utilisée pour une variable aléatoire réelle \(X\).
 
 \textbf{Notation} : \(X \sim GEV(\mu,\lambda,\xi)\)
 
 \textbf{Paramètres}~: paramètre de position \(\mu\), paramètre d'échelle \(\lambda>0\), paramètre de forme \(\xi \neq 0\)
 
-\textbf{Loi de probabilité}
+\textbf{Densité de probabilité}
 
 Soit \(z=1-\frac{\xi(x-\mu)}{\lambda}\)
 
@@ -1262,6 +1578,10 @@ Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)
 E(X)&=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi > -1 \text{)}\\
 Var(X)&=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi >  -\frac{1}{2} \text{)}
 \end{align*}
+
+\textbf{Remarque 1}~: quand \(\xi \to 0\), la loi \(GEV(\mu,\lambda,\xi)\) tend vers une loi de Gumbel \(Gu(\mu,\lambda)\).
+
+\textbf{Remarque 2}~: on trouve fréquemment (page wikipédia, packages R etc.) une paramétrisation où \(\xi\) est remplacé par \(\xi^*=-\xi\).
 
 \textbf{Illustration}
 

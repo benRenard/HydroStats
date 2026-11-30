@@ -52,12 +52,37 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 
 
 
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -159,9 +184,15 @@
 <li class="chapter" data-level="6.1" data-path="annexes.html"><a href="annexes.html#annexe:distributions"><i class="fa fa-check"></i><b>6.1</b> Distributions usuelles</a>
 <ul>
 <li class="chapter" data-level="6.1.1" data-path="annexes.html"><a href="annexes.html#distribution-de-bernoulli"><i class="fa fa-check"></i><b>6.1.1</b> Distribution de Bernoulli</a></li>
-<li class="chapter" data-level="6.1.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale"><i class="fa fa-check"></i><b>6.1.2</b> Distribution Binomiale</a></li>
+<li class="chapter" data-level="6.1.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale"><i class="fa fa-check"></i><b>6.1.2</b> Distribution binomiale</a></li>
 <li class="chapter" data-level="6.1.3" data-path="annexes.html"><a href="annexes.html#distribution-de-poisson"><i class="fa fa-check"></i><b>6.1.3</b> Distribution de Poisson</a></li>
-<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.4</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
+<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#distribution-uniforme"><i class="fa fa-check"></i><b>6.1.4</b> Distribution uniforme</a></li>
+<li class="chapter" data-level="6.1.5" data-path="annexes.html"><a href="annexes.html#distribution-normale"><i class="fa fa-check"></i><b>6.1.5</b> Distribution normale</a></li>
+<li class="chapter" data-level="6.1.6" data-path="annexes.html"><a href="annexes.html#distribution-log-normale"><i class="fa fa-check"></i><b>6.1.6</b> Distribution log-normale</a></li>
+<li class="chapter" data-level="6.1.7" data-path="annexes.html"><a href="annexes.html#distribution-exponentielle"><i class="fa fa-check"></i><b>6.1.7</b> Distribution exponentielle</a></li>
+<li class="chapter" data-level="6.1.8" data-path="annexes.html"><a href="annexes.html#distribution-de-gumbel"><i class="fa fa-check"></i><b>6.1.8</b> Distribution de Gumbel</a></li>
+<li class="chapter" data-level="6.1.9" data-path="annexes.html"><a href="annexes.html#distribution-de-pareto-généralisée-gpd"><i class="fa fa-check"></i><b>6.1.9</b> Distribution de Pareto généralisée (GPD)</a></li>
+<li class="chapter" data-level="6.1.10" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.10</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
 </ul></li>
 <li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a></li>
 <li class="chapter" data-level="6.3" data-path="annexes.html"><a href="annexes.html#annexe:tests"><i class="fa fa-check"></i><b>6.3</b> Tests statistiques</a></li>
@@ -224,7 +255,7 @@ Figure 6.1: Illustration de la loi de Bernouilli.
 </div>
 </div>
 <div id="distribution-binomiale" class="section level3 hasAnchor" number="6.1.2">
-<h3><span class="header-section-number">6.1.2</span> Distribution Binomiale<a href="annexes.html#distribution-binomiale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<h3><span class="header-section-number">6.1.2</span> Distribution binomiale<a href="annexes.html#distribution-binomiale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>Utilisée pour une variable aléatoire discrète <span class="math inline">\(X\)</span> prenant des valeurs entières, et représentant le nombre de succès enregistrés au cours de <span class="math inline">\(n\)</span> expériences de Bernoulli indépendantes.</p>
 <p><strong>Notation</strong> : <span class="math inline">\(X \sim Bin(n,p)\)</span></p>
 <p><strong>Paramètres</strong> : nombre d’expériences <span class="math inline">\(n&gt;0\)</span>, probabilité de succès <span class="math inline">\(p\)</span></p>
@@ -275,12 +306,227 @@ Figure 6.3: Illustration de la loi de Poisson
 </p>
 </div>
 </div>
-<div id="distribution-généralisée-des-valeurs-extrêmes-gev" class="section level3 hasAnchor" number="6.1.4">
-<h3><span class="header-section-number">6.1.4</span> Distribution généralisée des valeurs extrêmes (GEV)<a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(Y\)</span>.</p>
+<div id="distribution-uniforme" class="section level3 hasAnchor" number="6.1.4">
+<h3><span class="header-section-number">6.1.4</span> Distribution uniforme<a href="annexes.html#distribution-uniforme" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span> bornée (inférieurement et supérieurement).</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim U(a,b)\)</span></p>
+<p><strong>Paramètres</strong> : Borne inférieure <span class="math inline">\(a\)</span>, Borne supérieure <span class="math inline">\(b&gt;a\)</span></p>
+<p><strong>Densité de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+f(x)=
+\begin{cases}
+\frac{1}{b-a} &amp;\text{ si } a \leq x \leq b \\
+0 &amp;\text{ sinon}
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)=
+\begin{cases}
+0  &amp;\text{ si } x&lt;a \\
+\frac{x-a}{b-a}  &amp;\text{ si } a \leq x \leq b \\
+1  &amp;\text{ si } x&gt;b \\
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= a+(b-a)p
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=\frac{a+b}{2}\\
+Var(X)&amp;=\frac{(b-a)^2}{12}
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:unif"></span>
+<img src="_main_files/figure-html/unif-1.png" alt="Illustration de la loi uniforme" width="100%" />
+<p class="caption">
+Figure 6.4: Illustration de la loi uniforme
+</p>
+</div>
+</div>
+<div id="distribution-normale" class="section level3 hasAnchor" number="6.1.5">
+<h3><span class="header-section-number">6.1.5</span> Distribution normale<a href="annexes.html#distribution-normale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span>.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim \mathcal{N}(\mu,\sigma)\)</span></p>
+<p><strong>Paramètres</strong> : moyenne <span class="math inline">\(\mu\)</span> (parfois appelé paramètre de position) et écart-type <span class="math inline">\(\sigma&gt;0\)</span> (parfois appelé paramètre d’échelle).</p>
+<p><strong>Densité de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+f(x)= \frac{1}{\sqrt{2\pi}\sigma}\exp \left( -\frac{(x-\mu)^2}{2\sigma^2}\right)
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)= \int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d&#39;expression analytique)}
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= F^{-1}(p) \text{ (pas d&#39;expression analytique)}
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=\mu \\
+Var(X)&amp;=\sigma^2
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:normale"></span>
+<img src="_main_files/figure-html/normale-1.png" alt="Illustration de la loi normale" width="100%" />
+<p class="caption">
+Figure 6.5: Illustration de la loi normale
+</p>
+</div>
+</div>
+<div id="distribution-log-normale" class="section level3 hasAnchor" number="6.1.6">
+<h3><span class="header-section-number">6.1.6</span> Distribution log-normale<a href="annexes.html#distribution-log-normale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span> strictement positive. Appelée aussi loi de Galton.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim \mathcal{LN}(\mu,\sigma)\)</span></p>
+<p><strong>Paramètres</strong> : log-moyenne <span class="math inline">\(\mu\)</span> (correspondant à l’espérance de <span class="math inline">\(\log(X)\)</span>) et log-écart-type <span class="math inline">\(\sigma&gt;0\)</span> (correspondant à l’écart-type de <span class="math inline">\(\log(X)\)</span>).</p>
+<p><strong>Densité de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+f(x)=
+\begin{cases}
+\frac{1}{x\sqrt{2\pi}\sigma}\exp \left( -\frac{(\log(x)-\mu)^2}{2\sigma^2}\right) &amp;\text{ si } x &gt; 0 \\
+&amp; 0\text{ sinon}
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)= \int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d&#39;expression analytique)}
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= F^{-1}(p) \text{ (pas d&#39;expression analytique)}
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=\exp(\mu+\sigma^2/2) \\
+Var(X)&amp;=[\exp(\sigma^2)-1]\exp(2\mu+\sigma^2)
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:lognormale"></span>
+<img src="_main_files/figure-html/lognormale-1.png" alt="Illustration de la loi log-normale" width="100%" />
+<p class="caption">
+Figure 6.6: Illustration de la loi log-normale
+</p>
+</div>
+</div>
+<div id="distribution-exponentielle" class="section level3 hasAnchor" number="6.1.7">
+<h3><span class="header-section-number">6.1.7</span> Distribution exponentielle<a href="annexes.html#distribution-exponentielle" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span> bornée inférieurement.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim Exp(x_0,\lambda)\)</span></p>
+<p><strong>Paramètres</strong> : Seuil <span class="math inline">\(x_0\)</span> et paramètre de forme <span class="math inline">\(\lambda&gt;0\)</span>.</p>
+<p><strong>Densité de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+f(x)=
+\begin{cases}
+&amp; 0 \text{ si } x &lt; x_0 \\
+&amp; \frac{1}{\lambda}\exp \left( -\frac{x-x_0}{\lambda} \right)  \text{ sinon}
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)=
+\begin{cases}
+0 &amp;\text{ si } x &lt; x_0 \\
+1-\exp \left( -\frac{x-x_0}{\lambda} \right)  &amp;\text{ sinon}
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= x_0-\lambda \log(1-p)
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;= x_0 +  \lambda  \\
+Var(X)&amp;=\lambda^2
+\end{align*}\]</span></p>
+<p><strong>Remarque 1</strong> : on trouve fréquemment une loi exponentielle à un seul paramètre : il s’agit de la loi ci-dessus avec un seuil <span class="math inline">\(x_0=0\)</span>.</p>
+<p><strong>Remarque 2</strong> : on trouve également une paramétrisation différente, où <span class="math inline">\(\lambda\)</span> est remplacé par <span class="math inline">\(\lambda^*=\frac{1}{\lambda}\)</span>. Dans ce cas, <span class="math inline">\(\lambda^*\)</span> est appelé le paramètre d’intensité.</p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:expo"></span>
+<img src="_main_files/figure-html/expo-1.png" alt="Illustration de la loi exponentielle" width="100%" />
+<p class="caption">
+Figure 6.7: Illustration de la loi exponentielle
+</p>
+</div>
+</div>
+<div id="distribution-de-gumbel" class="section level3 hasAnchor" number="6.1.8">
+<h3><span class="header-section-number">6.1.8</span> Distribution de Gumbel<a href="annexes.html#distribution-de-gumbel" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span>.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim Gu(\mu,\lambda)\)</span></p>
+<p><strong>Paramètres</strong> : paramètre de position <span class="math inline">\(\mu\)</span>, paramètre d’échelle <span class="math inline">\(\lambda&gt;0\)</span>.</p>
+<p><strong>Densité de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+f(x)= \frac{1}{\lambda}\exp \left( -\frac{x-\mu}{\lambda} -\exp \left( -\frac{x-\mu}{\lambda} \right) \right)
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)= \exp \left( - \exp \left( -\frac{x-\mu}{\lambda} \right) \right)
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= \mu- \lambda \log(-\log(p))
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=\mu + \gamma \lambda, \gamma \approx 0.5772 \text{ (constante d&#39;Euler-Mascheroni)}\\
+Var(X)&amp;=\frac{\pi^2}{6}\lambda^2
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:Gumbel"></span>
+<img src="_main_files/figure-html/Gumbel-1.png" alt="Illustration de la loi de Gumbel" width="100%" />
+<p class="caption">
+Figure 6.8: Illustration de la loi de Gumbel
+</p>
+</div>
+</div>
+<div id="distribution-de-pareto-généralisée-gpd" class="section level3 hasAnchor" number="6.1.9">
+<h3><span class="header-section-number">6.1.9</span> Distribution de Pareto généralisée (GPD)<a href="annexes.html#distribution-de-pareto-généralisée-gpd" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span> bornée inférieurement.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim GPD(x_0,\lambda,\xi)\)</span></p>
+<p><strong>Paramètres</strong> : seuil <span class="math inline">\(x_0\)</span>, paramètre d’échelle <span class="math inline">\(\lambda&gt;0\)</span>, paramètre de forme <span class="math inline">\(\xi \neq 0\)</span></p>
+<p><strong>Densité de probabilité</strong></p>
+<p>Soit <span class="math inline">\(z=1-\frac{\xi(x-x_0)}{\lambda}\)</span></p>
+<p><span class="math display">\[\begin{align*}
+f(x)=
+\begin{cases}
+\frac{1}{\lambda} z^{\frac{1}{\xi}-1} &amp;\text{ si } z &gt; 0 \text{ et } x&gt;x_0 \\
+0 &amp;\text{ sinon}
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)=
+\begin{cases}
+0  &amp;\text{ si } x&lt;x_0 \\
+1  &amp;\text{ si } z \leq 0  \\
+1 - z^{\frac{1}{\xi}} &amp;\text{ sinon }
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= x_0 +\frac{\lambda}{\xi} \left( 1-(1-p)^\xi \right)
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=x_0 + \frac{\lambda}{1+\xi} \text{ (existe seulement si } \xi&gt; -1 \text{)}\\
+Var(X)&amp;=\frac{\lambda^2}{(1+\xi)^2(1+2\xi)} \text{ (existe seulement si } \xi&gt; -\frac{1}{2} \text{)}
+\end{align*}\]</span></p>
+<p><strong>Remarque 1</strong> : quand <span class="math inline">\(\xi \to 0\)</span>, la loi <span class="math inline">\(GPD(x_0,\lambda,\xi)\)</span> tend vers une loi exponentielle <span class="math inline">\(Exp(x_0,\lambda)\)</span>.</p>
+<p><strong>Remarque 2</strong> : on trouve fréquemment (page wikipédia, packages R etc.) une paramétrisation où <span class="math inline">\(\xi\)</span> est remplacé par <span class="math inline">\(\xi^*=-\xi\)</span>.</p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:GPD"></span>
+<img src="_main_files/figure-html/GPD-1.png" alt="Illustration de la loi GPD" width="100%" />
+<p class="caption">
+Figure 6.9: Illustration de la loi GPD
+</p>
+</div>
+</div>
+<div id="distribution-généralisée-des-valeurs-extrêmes-gev" class="section level3 hasAnchor" number="6.1.10">
+<h3><span class="header-section-number">6.1.10</span> Distribution généralisée des valeurs extrêmes (GEV)<a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(X\)</span>.</p>
 <p><strong>Notation</strong> : <span class="math inline">\(X \sim GEV(\mu,\lambda,\xi)\)</span></p>
 <p><strong>Paramètres</strong> : paramètre de position <span class="math inline">\(\mu\)</span>, paramètre d’échelle <span class="math inline">\(\lambda&gt;0\)</span>, paramètre de forme <span class="math inline">\(\xi \neq 0\)</span></p>
-<p><strong>Loi de probabilité</strong></p>
+<p><strong>Densité de probabilité</strong></p>
 <p>Soit <span class="math inline">\(z=1-\frac{\xi(x-\mu)}{\lambda}\)</span></p>
 <p><span class="math display">\[\begin{align*}
 f(x)=
@@ -307,11 +553,13 @@ Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)
 E(X)&amp;=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi &gt; -1 \text{)}\\
 Var(X)&amp;=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi &gt;  -\frac{1}{2} \text{)}
 \end{align*}\]</span></p>
+<p><strong>Remarque 1</strong> : quand <span class="math inline">\(\xi \to 0\)</span>, la loi <span class="math inline">\(GEV(\mu,\lambda,\xi)\)</span> tend vers une loi de Gumbel <span class="math inline">\(Gu(\mu,\lambda)\)</span>.</p>
+<p><strong>Remarque 2</strong> : on trouve fréquemment (page wikipédia, packages R etc.) une paramétrisation où <span class="math inline">\(\xi\)</span> est remplacé par <span class="math inline">\(\xi^*=-\xi\)</span>.</p>
 <p><strong>Illustration</strong></p>
 <div class="figure" style="text-align: center"><span style="display:block;" id="fig:GEV"></span>
 <img src="_main_files/figure-html/GEV-1.png" alt="Illustration de la loi GEV" width="100%" />
 <p class="caption">
-Figure 6.4: Illustration de la loi GEV
+Figure 6.10: Illustration de la loi GEV
 </p>
 </div>
 </div>
@@ -362,7 +610,7 @@ gitbook.start({
     "link": null,
     "text": null
   },
-  "download": ["_main.pdf", "_main.epub"],
+  "download": ["_main.pdf"],
   "search": {
     "engine": "fuse",
     "options": null

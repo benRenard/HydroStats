@@ -73,7 +73,7 @@ print(final)
 
 \FloatBarrier
 
-### Distribution Binomiale
+### Distribution binomiale
 
 Utilisée pour une variable aléatoire discrète $X$ prenant des valeurs entières, et représentant le nombre de succès enregistrés au cours de $n$ expériences de Bernoulli indépendantes. 
 
@@ -122,8 +122,7 @@ DF=data.frame(x=c(rbinom(n,20,0.5),rbinom(n,20,0.1),rbinom(n,40,0.5)))
 DF$i=rep(1:n,3)
 DF$dist=rep(c('Bin(20,05)','Be(20,0.1)','Be(40,0.5)'),each=n)
 g3=ggplot(DF)+
-  geom_point(aes(i,x,color=dist,size=dist))+
-  scale_size_discrete(guide=NULL)+
+  geom_point(aes(i,x,color=dist))+
   scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
   labs(x='index',y='x',title='(c) Simulations')
 final=wrap_plots(g1+g2,g3,nrow=2)
@@ -185,8 +184,455 @@ DF=data.frame(x=c(rpois(n,1),rpois(n,10),rpois(n,20)))
 DF$i=rep(1:n,3)
 DF$dist=rep(c('P(1)','P(10)','P(20)'),each=n)
 g3=ggplot(DF)+
-  geom_point(aes(i,x,color=dist,size=dist))+
-  scale_size_discrete(guide=NULL)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
+### Distribution uniforme
+
+Utilisée pour une variable aléatoire réelle $X$ bornée (inférieurement et supérieurement).
+
+**Notation** : $X \sim U(a,b)$
+
+**Paramètres** : Borne inférieure $a$, Borne supérieure $b>a$
+
+**Densité de probabilité** 
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{b-a} &\text{ si } a \leq x \leq b \\
+0 &\text{ sinon}
+\end{cases}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0  &\text{ si } x<a \\
+\frac{x-a}{b-a}  &\text{ si } a \leq x \leq b \\
+1  &\text{ si } x>b \\
+\end{cases}
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= a+(b-a)p
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=\frac{a+b}{2}\\
+Var(X)&=\frac{(b-a)^2}{12}
+\end{align*}
+
+**Illustration** 
+
+```{r unif, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi uniforme", out.width='100%',warning=FALSE}
+x=seq(-1.5,2.5,0.01)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dunif(x,0,1),dunif(x,0,2),dunif(x,-1,2))
+DF$cdf=c(punif(x,0,1),punif(x,0,2),punif(x,-1,2))
+DF$dist=rep(c('U(0,1)','U(0,2)','U(-1,2)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(runif(n,0,1),runif(n,0,2),runif(n,-1,2)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('U(0,1)','U(0,2)','U(-1,2)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
+### Distribution normale
+
+Utilisée pour une variable aléatoire réelle $X$.
+
+**Notation** : $X \sim \mathcal{N}(\mu,\sigma)$
+
+**Paramètres** : moyenne $\mu$ (parfois appelé paramètre de position) et écart-type $\sigma>0$ (parfois appelé paramètre d’échelle).
+
+**Densité de probabilité** 
+
+\begin{align*}
+f(x)= \frac{1}{\sqrt{2\pi}\sigma}\exp \left( -\frac{(x-\mu)^2}{2\sigma^2}\right)
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= \int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d'expression analytique)}
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= F^{-1}(p) \text{ (pas d'expression analytique)}
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=\mu \\
+Var(X)&=\sigma^2
+\end{align*}
+
+**Illustration** 
+
+```{r normale, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi normale", out.width='100%',warning=FALSE}
+x=seq(-3.5,3.5,0.01)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dnorm(x,0,1),dnorm(x,0,0.5),dnorm(x,1,1))
+DF$cdf=c(pnorm(x,0,1),pnorm(x,0,0.5),pnorm(x,1,1))
+DF$dist=rep(c('N(0,1)','N(0,0.5)','N(1,1)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rnorm(n,0,1),rnorm(n,0,0.5),rnorm(n,1,1)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('N(0,1)','N(0,0.5)','N(1,1)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier   
+
+### Distribution log-normale
+
+Utilisée pour une variable aléatoire réelle $X$ strictement positive. Appelée aussi loi de Galton.
+
+**Notation** : $X \sim \mathcal{LN}(\mu,\sigma)$
+
+**Paramètres** : log-moyenne $\mu$ (correspondant à l'espérance de $\log(X)$) et log-écart-type $\sigma>0$ (correspondant à l'écart-type de $\log(X)$).
+
+**Densité de probabilité** 
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{x\sqrt{2\pi}\sigma}\exp \left( -\frac{(\log(x)-\mu)^2}{2\sigma^2}\right) &\text{ si } x > 0 \\
+& 0\text{ sinon}
+\end{cases}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= \int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d'expression analytique)}
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= F^{-1}(p) \text{ (pas d'expression analytique)}
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=\exp(\mu+\sigma^2/2) \\
+Var(X)&=[\exp(\sigma^2)-1]\exp(2\mu+\sigma^2)
+\end{align*}
+
+**Illustration** 
+
+```{r lognormale, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi log-normale", out.width='100%',warning=FALSE}
+x=seq(0.01,10,0.01)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dlnorm(x,0,1),dlnorm(x,0,0.5),dlnorm(x,1,1))
+DF$cdf=c(plnorm(x,0,1),plnorm(x,0,0.5),plnorm(x,1,1))
+DF$dist=rep(c('LN(0,1)','LN(0,0.5)','LN(1,1)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rlnorm(n,0,1),rlnorm(n,0,0.5),rlnorm(n,1,1)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('LN(0,1)','LN(0,0.5)','LN(1,1)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier   
+
+### Distribution exponentielle
+
+Utilisée pour une variable aléatoire réelle $X$ bornée inférieurement.
+
+**Notation** : $X \sim Exp(x_0,\lambda)$
+
+**Paramètres** : Seuil $x_0$ et paramètre de forme $\lambda>0$.
+
+**Densité de probabilité** 
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+& 0 \text{ si } x < x_0 \\
+& \frac{1}{\lambda}\exp \left( -\frac{x-x_0}{\lambda} \right)  \text{ sinon}
+\end{cases}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0 &\text{ si } x < x_0 \\ 
+1-\exp \left( -\frac{x-x_0}{\lambda} \right)  &\text{ sinon} 
+\end{cases}
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= x_0-\lambda \log(1-p)
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&= x_0 +  \lambda  \\
+Var(X)&=\lambda^2
+\end{align*}
+
+**Remarque 1** : on trouve fréquemment une loi exponentielle à un seul paramètre : il s’agit de la loi ci-dessus avec un seuil $x_0=0$.
+
+**Remarque 2** : on trouve également une paramétrisation différente, où $\lambda$ est remplacé par $\lambda^*=\frac{1}{\lambda}$. Dans ce cas, $\lambda^*$ est appelé le paramètre d’intensité.
+
+**Illustration** 
+
+```{r expo, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi exponentielle", out.width='100%',warning=FALSE}
+x=seq(-1,80,0.1)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dgpd(x,0,10,0),dgpd(x,0,20,0),dgpd(x,20,10,0))
+DF$cdf=c(pgpd(x,0,10,0),pgpd(x,0,20,0),pgpd(x,20,10,0))
+DF$dist=rep(c('Exp(0,10)','Exp(0,20)','Exp(20,10)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rgpd(n,0,10,0),rgpd(n,0,20,0),rgpd(n,20,10,0)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('Exp(0,10)','Exp(0,20)','Exp(20,10)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier   
+
+### Distribution de Gumbel
+
+Utilisée pour une variable aléatoire réelle $X$.
+
+**Notation** : $X \sim Gu(\mu,\lambda)$
+
+**Paramètres** : paramètre de position $\mu$, paramètre d’échelle $\lambda>0$.
+
+**Densité de probabilité** 
+
+\begin{align*}
+f(x)= \frac{1}{\lambda}\exp \left( -\frac{x-\mu}{\lambda} -\exp \left( -\frac{x-\mu}{\lambda} \right) \right)
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= \exp \left( - \exp \left( -\frac{x-\mu}{\lambda} \right) \right)
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= \mu- \lambda \log(-\log(p))
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=\mu + \gamma \lambda, \gamma \approx 0.5772 \text{ (constante d'Euler-Mascheroni)}\\
+Var(X)&=\frac{\pi^2}{6}\lambda^2
+\end{align*}
+
+**Illustration** 
+
+```{r Gumbel, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi de Gumbel", out.width='100%',warning=FALSE}
+x=seq(-10,80,01)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dgev(x,10,5,0),dgev(x,20,5,0),dgev(x,10,10,0))
+DF$cdf=c(pgev(x,10,5,0),pgev(x,20,5,0),pgev(x,10,10,0))
+DF$dist=rep(c('Gu(10,5)','Gu(20,5)','Gu(10,10)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rgev(n,10,5,0),rgev(n,20,5,0),rgev(n,10,10,0)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('Gu(10,5)','Gu(20,5)','Gu(10,10)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
+### Distribution de Pareto généralisée (GPD)
+
+Utilisée pour une variable aléatoire réelle $X$ bornée inférieurement.
+
+**Notation** : $X \sim GPD(x_0,\lambda,\xi)$
+
+**Paramètres** : seuil $x_0$, paramètre d’échelle $\lambda>0$, paramètre de forme $\xi \neq 0$
+
+**Densité de probabilité** 
+
+Soit $z=1-\frac{\xi(x-x_0)}{\lambda}$
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{\lambda} z^{\frac{1}{\xi}-1} &\text{ si } z > 0 \text{ et } x>x_0 \\
+0 &\text{ sinon}
+\end{cases}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0  &\text{ si } x<x_0 \\
+1  &\text{ si } z \leq 0  \\
+1 - z^{\frac{1}{\xi}} &\text{ sinon }
+\end{cases}
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= x_0 +\frac{\lambda}{\xi} \left( 1-(1-p)^\xi \right)
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=x_0 + \frac{\lambda}{1+\xi} \text{ (existe seulement si } \xi> -1 \text{)}\\
+Var(X)&=\frac{\lambda^2}{(1+\xi)^2(1+2\xi)} \text{ (existe seulement si } \xi> -\frac{1}{2} \text{)}
+\end{align*}
+
+**Remarque 1** : quand $\xi \to 0$, la loi $GPD(x_0,\lambda,\xi)$ tend vers une loi exponentielle $Exp(x_0,\lambda)$.
+
+**Remarque 2** : on trouve fréquemment (page wikipédia, packages R etc.) une paramétrisation où $\xi$ est remplacé par $\xi^*=-\xi$.
+
+**Illustration** 
+
+```{r GPD, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi GPD", out.width='100%',warning=FALSE}
+x=seq(90,300,0.1)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dgpd(x,100,25,0.3),dgpd(x,100,25,0),dgpd(x,100,25,-0.3))
+DF$cdf=c(pgpd(x,100,25,0.3),pgpd(x,100,25,0),pgpd(x,100,25,-0.3))
+DF$dist=rep(c('GPD(100,25,-0.3)','Exp(100,25)','GPD(100,25,0.3)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rgpd(n,100,25,0.3),rgpd(n,100,25,0),rgpd(n,100,25,-0.3)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('GPD(100,25,-0.3)','Exp(100,25)','GPD(100,25,0.3)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
   scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
   labs(x='index',y='x',title='(c) Simulations')
 final=wrap_plots(g1+g2,g3,nrow=2)
@@ -202,13 +648,13 @@ print(final)
 
 ### Distribution généralisée des valeurs extrêmes (GEV)
 
-Utilisée pour une variable aléatoire réelle $Y$.
+Utilisée pour une variable aléatoire réelle $X$.
 
 **Notation** : $X \sim GEV(\mu,\lambda,\xi)$
 
 **Paramètres** : paramètre de position $\mu$, paramètre d’échelle $\lambda>0$, paramètre de forme $\xi \neq 0$
 
-**Loi de probabilité** 
+**Densité de probabilité** 
 
 Soit $z=1-\frac{\xi(x-\mu)}{\lambda}$
 
@@ -243,6 +689,10 @@ Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)
 E(X)&=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi > -1 \text{)}\\
 Var(X)&=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi >  -\frac{1}{2} \text{)}
 \end{align*}
+
+**Remarque 1** : quand $\xi \to 0$, la loi $GEV(\mu,\lambda,\xi)$ tend vers une loi de Gumbel $Gu(\mu,\lambda)$.
+
+**Remarque 2** : on trouve fréquemment (page wikipédia, packages R etc.) une paramétrisation où $\xi$ est remplacé par $\xi^*=-\xi$.
 
 **Illustration** 
 
