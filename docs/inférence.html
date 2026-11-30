@@ -52,37 +52,12 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-<script src="libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 
 
 
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-</style>
-<style type="text/css">
-/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -153,15 +128,14 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="3" data-path="inférence.html"><a href="inférence.html"><i class="fa fa-check"></i><b>3</b> Inférence</a>
 <ul>
-<li class="chapter" data-level="3.1" data-path="inférence.html"><a href="inférence.html#estimation-de-paramètres"><i class="fa fa-check"></i><b>3.1</b> Estimation de paramètres</a>
+<li class="chapter" data-level="3.1" data-path="inférence.html"><a href="inférence.html#sec:estimation"><i class="fa fa-check"></i><b>3.1</b> Estimation de paramètres</a>
 <ul>
 <li class="chapter" data-level="3.1.1" data-path="inférence.html"><a href="inférence.html#principes-de-lestimation"><i class="fa fa-check"></i><b>3.1.1</b> Principes de l’estimation</a></li>
 <li class="chapter" data-level="3.1.2" data-path="inférence.html"><a href="inférence.html#formulaire-des-estimateurs-usuels"><i class="fa fa-check"></i><b>3.1.2</b> Formulaire des estimateurs usuels</a></li>
 <li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-des-moments"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode des moments</a></li>
 <li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.4</b> Estimation par la méthode du maximum de vraisemblance</a></li>
-<li class="chapter" data-level="3.1.5" data-path="inférence.html"><a href="inférence.html#quel-estimateur-choisir"><i class="fa fa-check"></i><b>3.1.5</b> Quel estimateur choisir ?</a></li>
 </ul></li>
-<li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#estimation-de-débits-caractéristiques"><i class="fa fa-check"></i><b>3.2</b> Estimation de débits caractéristiques</a>
+<li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Estimation de débits caractéristiques</a>
 <ul>
 <li class="chapter" data-level="3.2.1" data-path="inférence.html"><a href="inférence.html#quantiles-et-périodes-de-retour"><i class="fa fa-check"></i><b>3.2.1</b> Quantiles et périodes de retour</a></li>
 <li class="chapter" data-level="3.2.2" data-path="inférence.html"><a href="inférence.html#calcul-des-débits-caractéristiques"><i class="fa fa-check"></i><b>3.2.2</b> Calcul des débits caractéristiques</a></li>
@@ -220,27 +194,34 @@ div.csl-indent {
             <section class="normal" id="section-">
 <div id="inférence" class="section level1 hasAnchor" number="3">
 <h1><span class="header-section-number">Chapitre 3</span> Inférence<a href="inférence.html#inférence" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>Ce chapitre présente quelques méthodes pour l’estimation des paramètres des distributions présentées dans le chapitre précédent. Un résumé des estimateurs classiques est également fourni en Annexe <a href="annexes.html#annexe:estimateurs">6.2</a>.</p>
-<div id="estimation-de-paramètres" class="section level2 hasAnchor" number="3.1">
-<h2><span class="header-section-number">3.1</span> Estimation de paramètres<a href="inférence.html#estimation-de-paramètres" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Le chapitre 1 présentait “le monde de données” tandis que le chapitre 2 présentait “le monde des probabilités”. Ce troisième chapitre fait le lien entre ces deux mondes en s’intéressant à l’<strong>inférence statistique</strong>, c’est à dire à l’utilisation des données observées pour apprendre les propriétés probabilistes des variables aléatoires ayant généré ces données.</p>
+<p>En pratique, cet apprentissage se fait via l’estimation des paramètres des distributions présentées au chapitre précédent. La théorie de l’estimation est un domaine important et vaste des Statistiques. Nous n’en aborderons que quelques aspects, en expliquant comment mesurer la qualité d’un estimateur et en présentant quelques méthodes d’estimation très utilisées en pratique (section <a href="inférence.html#sec:estimation">3.1</a>). Nous décrirons ensuite comment ces méthodes s’appliquent à l’estimation de débits caractéristiques <a href="inférence.html#sec:QT">3.2</a>).</p>
+<div id="sec:estimation" class="section level2 hasAnchor" number="3.1">
+<h2><span class="header-section-number">3.1</span> Estimation de paramètres<a href="inférence.html#sec:estimation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="principes-de-lestimation" class="section level3 hasAnchor" number="3.1.1">
 <h3><span class="header-section-number">3.1.1</span> Principes de l’estimation<a href="inférence.html#principes-de-lestimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon d’observations iid réalisations de variables aléatoires <span class="math inline">\((X_1,\ldots,X_n)\)</span>. Il est fréquent d’avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex. : la crue maximale annuelle suit une loi GEV). Nous allons donc supposer que l’échantillon est issu d’une certaine loi, de densité <span class="math inline">\(f\)</span> paramétrée par un certain nombre de paramètres, notés sous forme vectorielle <span class="math inline">\(\boldsymbol{\theta}\)</span>. Cette densité est notée <span class="math inline">\(f(x;\boldsymbol{\theta})\)</span>. Par exemple, pour une loi normale, <span class="math inline">\(\boldsymbol{\theta}=(\mu,\sigma)\)</span>. La question est donc à présent d’<strong>estimer</strong> la valeur des paramètres à partir des données observées. Pour cela, on utilise des statistiques particulières <span class="math inline">\(T_n=g(X_1,\ldots,X_n)\)</span>, appelées estimateurs. Nous réclamerons que ces estimateurs satisfassent à un certain nombre de critères garantissant leur qualité. Parmi ces critères, citons :</p>
+<ul>
+<li>La <strong>convergence</strong> : si <span class="math inline">\(T_n\)</span> est un estimateur d’un paramètre <span class="math inline">\(\alpha\)</span>, obtenu à partir d’un échantillon de taille <span class="math inline">\(n\)</span>, alors il est souhaitable que <span class="math inline">\(T_n \underset{n \to \infty}{\longrightarrow}\alpha\)</span> (intuitivement, quand l’échantillon tend vers la population, on retrouve la vraie valeur).</li>
+<li>L’<strong>absence de biais</strong> : <span class="math inline">\(E(T_n)=\alpha\)</span> (intuitivement, en moyenne sur un nombre infinis d’échantillons, on retrouve la vraie valeur).</li>
+<li>La <strong>précision</strong> : <span class="math inline">\(E\left((T_n-\alpha)^2\right)\)</span>, l’erreur quadratique moyenne, est minimale.</li>
+</ul>
+<p>La difficulté de la théorie de l’estimation tient au fait qu’il n’est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n’y a donc pas, en général, de “meilleur” estimateur. Les Statistiques proposent donc plusieurs méthodes d’estimation génériques, parmis lesquelles on peut citer les estimateurs des moments ou du maximum de vraisemblance (qui seront détaillés ci-dessous), les estimateurs des L-moments (la méthode d’estimation par défaut de l’HydroPortail, (Hosking and Wallis 1997), et l’estimation Bayesienne (Gelman et al. 1995). Ces approches sont disponibles dans le logiciel utilisé en opérationnel par les services hydrométriques en France et sont décrites en détail dans ce rapport.</p>
 </div>
 <div id="formulaire-des-estimateurs-usuels" class="section level3 hasAnchor" number="3.1.2">
 <h3><span class="header-section-number">3.1.2</span> Formulaire des estimateurs usuels<a href="inférence.html#formulaire-des-estimateurs-usuels" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Un résumé des estimateurs classiques est également fourni en Annexe <a href="annexes.html#annexe:estimateurs">6.2</a>.</p>
 </div>
 <div id="estimation-par-la-méthode-des-moments" class="section level3 hasAnchor" number="3.1.3">
 <h3><span class="header-section-number">3.1.3</span> Estimation par la méthode des moments<a href="inférence.html#estimation-par-la-méthode-des-moments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 </div>
 <div id="estimation-par-la-méthode-du-maximum-de-vraisemblance" class="section level3 hasAnchor" number="3.1.4">
 <h3><span class="header-section-number">3.1.4</span> Estimation par la méthode du maximum de vraisemblance<a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-</div>
-<div id="quel-estimateur-choisir" class="section level3 hasAnchor" number="3.1.5">
-<h3><span class="header-section-number">3.1.5</span> Quel estimateur choisir ?<a href="inférence.html#quel-estimateur-choisir" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>En général, l’estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d’en déterminer les propriétés asymptotiques (loi, variance). En contrepartie, les calculs détaillés ci-dessus sont souvent inextricables à la main dans des cas plus compliqués, il faut donc recourir à des méthodes d’optimisation numérique, qui ne garantissent d’ailleurs pas la convergence vers un minimum absolu.</p>
 </div>
 </div>
-<div id="estimation-de-débits-caractéristiques" class="section level2 hasAnchor" number="3.2">
-<h2><span class="header-section-number">3.2</span> Estimation de débits caractéristiques<a href="inférence.html#estimation-de-débits-caractéristiques" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="sec:QT" class="section level2 hasAnchor" number="3.2">
+<h2><span class="header-section-number">3.2</span> Estimation de débits caractéristiques<a href="inférence.html#sec:QT" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="quantiles-et-périodes-de-retour" class="section level3 hasAnchor" number="3.2.1">
 <h3><span class="header-section-number">3.2.1</span> Quantiles et périodes de retour<a href="inférence.html#quantiles-et-périodes-de-retour" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 </div>

@@ -1,20 +1,33 @@
 # Inférence
 
-Ce chapitre présente quelques méthodes pour l’estimation des paramètres des distributions présentées dans le chapitre précédent. Un résumé des estimateurs classiques est également fourni en Annexe \@ref(annexe:estimateurs).
+Le chapitre 1 présentait "le monde de données" tandis que le chapitre 2 présentait "le monde des probabilités". Ce troisième chapitre fait le lien entre ces deux mondes en s'intéressant à l'**inférence statistique**, c'est à dire à l'utilisation des données observées pour apprendre les propriétés probabilistes des variables aléatoires ayant généré ces données. 
 
-## Estimation de paramètres
+En pratique, cet apprentissage se fait via l'estimation des paramètres des distributions présentées au chapitre précédent. La théorie de l’estimation est un domaine important et vaste des Statistiques. Nous n’en aborderons que quelques aspects, en expliquant comment mesurer la qualité d’un estimateur et en présentant quelques méthodes d’estimation très utilisées en pratique (section \@ref(sec:estimation)). Nous décrirons ensuite comment ces méthodes s'appliquent à l'estimation de débits caractéristiques \@ref(sec:QT)). 
+
+## Estimation de paramètres {#sec:estimation}
 
 ### Principes de l’estimation
 
+Soit $(x_1,\ldots,x_n)$ un échantillon d’observations iid réalisations de variables aléatoires $(X_1,\ldots,X_n)$. Il est fréquent d’avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex. : la crue maximale annuelle suit une loi GEV). Nous allons donc supposer que l’échantillon est issu d’une certaine loi, de densité $f$  paramétrée par un certain nombre de paramètres, notés sous forme vectorielle $\boldsymbol{\theta}$. Cette densité est notée $f(x;\boldsymbol{\theta})$. Par exemple, pour une loi normale, $\boldsymbol{\theta}=(\mu,\sigma)$. La question est donc à présent d’**estimer** la valeur des paramètres à partir des données observées. Pour cela, on utilise des statistiques particulières $T_n=g(X_1,\ldots,X_n)$, appelées estimateurs. Nous réclamerons que ces estimateurs satisfassent à un certain nombre de critères garantissant leur qualité. Parmi ces critères, citons :
+
+* La **convergence** : si $T_n$ est un estimateur d’un paramètre $\alpha$, obtenu à partir d’un échantillon de taille $n$, alors il est souhaitable que $T_n \underset{n \to \infty}{\longrightarrow}\alpha$ (intuitivement, quand l’échantillon tend vers la population, on retrouve la vraie valeur).
+* L’**absence de biais** : $E(T_n)=\alpha$ (intuitivement, en moyenne sur un nombre infinis d'échantillons, on retrouve la vraie valeur).
+* La **précision** : $E\left((T_n-\alpha)^2\right)$, l’erreur quadratique moyenne, est minimale.
+
+La difficulté de la théorie de l'estimation tient au fait qu’il n’est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n'y a donc pas, en général, de "meilleur" estimateur. Les Statistiques proposent donc plusieurs méthodes d'estimation génériques, parmis lesquelles on peut citer les estimateurs des moments ou du maximum de vraisemblance (qui seront détaillés ci-dessous), les estimateurs des L-moments (la méthode d'estimation par défaut de l'HydroPortail, (Hosking and Wallis 1997), et l'estimation Bayesienne (Gelman et al. 1995). Ces approches sont disponibles dans le logiciel utilisé en opérationnel par les services hydrométriques en France et sont décrites en détail dans ce rapport. 
+
+
 ### Formulaire des estimateurs usuels
+
+Un résumé des estimateurs classiques est également fourni en Annexe \@ref(annexe:estimateurs).
 
 ### Estimation par la méthode des moments
 
 ### Estimation par la méthode du maximum de vraisemblance
 
-### Quel estimateur choisir ?
+En général, l’estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d’en déterminer les propriétés asymptotiques (loi, variance). En contrepartie, les calculs détaillés ci-dessus sont souvent inextricables à la main dans des cas plus compliqués, il faut donc recourir à des méthodes d’optimisation numérique, qui ne garantissent d’ailleurs pas la convergence vers un minimum absolu.
 
-## Estimation de débits caractéristiques
+## Estimation de débits caractéristiques {#sec:QT}
 
 ### Quantiles et périodes de retour 
 
