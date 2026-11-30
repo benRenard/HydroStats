@@ -65,6 +65,7 @@
 \setcounter{secnumdepth}{5}
 \usepackage{booktabs}
 \usepackage{longtable}
+\usepackage{placeins}
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
@@ -96,7 +97,7 @@
 
 \title{Probabilités et Statistiques appliquées à l'Hydrologie}
 \author{Benjamin Renard}
-\date{2026-11-27}
+\date{2026-11-30}
 
 \begin{document}
 \maketitle
@@ -1036,7 +1037,7 @@ La Figure \ref{fig:poisson} illustre la loi de probabilité et la fonction de r�
 
 }
 
-\caption{Exemples de lois de probabilté (gauche) et de fonctions de répartition (droite) pour la loi de Poisson}\label{fig:poisson}
+\caption{Exemples de lois de probabilité (gauche) et de fonctions de répartition (droite) pour la loi de Poisson}\label{fig:poisson}
 \end{figure}
 
 \subsection{Justification théorique}\label{justification-thuxe9orique-2}
@@ -1091,6 +1092,189 @@ Ce chapitre présente quelques méthodes pour l'estimation des paramètres des d
 \chapter{Annexes}\label{annexes}
 
 \section{Distributions usuelles}\label{annexe:distributions}
+
+\subsection{Distribution de Bernoulli}\label{distribution-de-bernoulli}
+
+Utilisée pour une variable aléatoire discrète \(X\) prenant pour valeur 0 («~échec~») ou 1 («~succès~»).
+
+\textbf{Notation} : \(X \sim Be(p)\)
+
+\textbf{Paramètres}~: probabilité de succès \(p\)
+
+\textbf{Loi de probabilité}
+
+\begin{align*}
+\Pr(X=1)&=p\\
+\Pr(X=0)&=1-p
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+\Pr(X \leq  k)=
+\begin{cases}
+0 &\text{ si } k<0 \\
+1-p &\text{ si } 0 \leq k<1 \\
+1 &\text{ si } k \geq 1 \\
+\end{cases}
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=p\\
+Var(X)&=p(1-p)
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/Be-1} 
+
+}
+
+\caption{Illustration de la loi de Bernouilli.}\label{fig:Be}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution Binomiale}\label{distribution-binomiale}
+
+Utilisée pour une variable aléatoire discrète \(X\) prenant des valeurs entières, et représentant le nombre de succès enregistrés au cours de \(n\) expériences de Bernoulli indépendantes.
+
+\textbf{Notation} : \(X \sim Bin(n,p)\)
+
+\textbf{Paramètres}~: nombre d'expériences \(n>0\), probabilité de succès \(p\)
+
+\textbf{Loi de probabilité}
+
+\begin{align*}
+\Pr(X=k)=\binom{n}{k} p^k (1-p)^{n-k}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+\Pr(X \leq  k)= \sum_{i=0}^k \binom{n}{i} p^i (1-p)^{n-i} 
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=np\\
+Var(X)&=np(1-p)
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/Bin-1} 
+
+}
+
+\caption{Illustration de la loi Binomiale}\label{fig:Bin}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution de Poisson}\label{distribution-de-poisson}
+
+Utilisée pour une variable aléatoire discrète \(X\) prenant des valeurs entières.
+
+\textbf{Notation} : \(X \sim \mathcal{P}(\tau)\)
+
+\textbf{Paramètres}~: taux (nombre moyen) d'occurrences \(\tau>0\)
+
+\textbf{Loi de probabilité}
+
+\begin{align*}
+\Pr(X=k)= \exp(-\tau) \frac{\tau^k}{k!}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+\Pr(X\leq k)= \exp(-\tau) \sum_{i=0}^{k}\frac{\tau^i}{i!}
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=\tau\\
+Var(X)&=\tau
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/Poisson-1} 
+
+}
+
+\caption{Illustration de la loi de Poisson}\label{fig:Poisson}
+\end{figure}
+
+\FloatBarrier
+
+\subsection{Distribution généralisée des valeurs extrêmes (GEV)}\label{distribution-guxe9nuxe9ralisuxe9e-des-valeurs-extruxeames-gev}
+
+Utilisée pour une variable aléatoire réelle \(Y\).
+
+\textbf{Notation} : \(X \sim GEV(\mu,\lambda,\xi)\)
+
+\textbf{Paramètres}~: paramètre de position \(\mu\), paramètre d'échelle \(\lambda>0\), paramètre de forme \(\xi \neq 0\)
+
+\textbf{Loi de probabilité}
+
+Soit \(z=1-\frac{\xi(x-\mu)}{\lambda}\)
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{\lambda} z^{\frac{1}{\xi}-1} \exp \left( - z^{\frac{1}{\xi}}\right) &\text{ si } z > 0 \\
+0 &\text{ sinon}
+\end{cases}
+\end{align*}
+
+\textbf{Fonction de répartition}
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0  &\text{ si } z<0 \text{ et } \xi<0 \\
+1  &\text{ si } z<0 \text{ et } \xi>0 \\
+\exp \left( - z^{\frac{1}{\xi}}\right) &\text{ sinon }
+\end{cases}
+\end{align*}
+
+\textbf{Fonction quantile}
+
+\begin{align*}
+Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)
+\end{align*}
+
+\textbf{Espérance / variance}
+
+\begin{align*}
+E(X)&=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi > -1 \text{)}\\
+Var(X)&=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi >  -\frac{1}{2} \text{)}
+\end{align*}
+
+\textbf{Illustration}
+
+\begin{figure}
+
+{\centering \includegraphics[width=1\linewidth]{_main_files/figure-latex/GEV-1} 
+
+}
+
+\caption{Illustration de la loi GEV}\label{fig:GEV}
+\end{figure}
+
+\FloatBarrier
 
 \section{Estimateurs usuels}\label{annexe:estimateurs}
 

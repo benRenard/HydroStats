@@ -38,6 +38,8 @@ load(file.path('data','HydroStats.RData'))
 myred='#e41a1c'
 myblue='#377eb8'
 mygreen='#4daf4a'
+# repetability
+set.seed(123456)
 ```
 
 ```{r include=FALSE}

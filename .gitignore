@@ -13,6 +13,7 @@ _bookdown_files
 /_main_files
 *.aux
 *.toc
+_main.Rmd
 
 # R files
 .Rproj.user

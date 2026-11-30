@@ -23,7 +23,7 @@
 <meta name="author" content="Benjamin Renard" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -52,37 +52,12 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-<script src="libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 
 
 
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-</style>
-<style type="text/css">
-/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
-div.csl-bib-body { }
-div.csl-entry {
-  clear: both;
-  margin-bottom: 0em;
-}
-.hanging div.csl-entry {
-  margin-left:2em;
-  text-indent:-2em;
-}
-div.csl-left-margin {
-  min-width:2em;
-  float:left;
-}
-div.csl-right-inline {
-  margin-left:2em;
-  padding-left:1em;
-}
-div.csl-indent {
-  margin-left: 2em;
-}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -145,7 +120,11 @@ div.csl-indent {
 <li class="chapter" data-level="2.5.1" data-path="probabilités.html"><a href="probabilités.html#définitions"><i class="fa fa-check"></i><b>2.5.1</b> Définitions</a></li>
 <li class="chapter" data-level="2.5.2" data-path="probabilités.html"><a href="probabilités.html#justification-théorique-1"><i class="fa fa-check"></i><b>2.5.2</b> Justification théorique</a></li>
 </ul></li>
-<li class="chapter" data-level="2.6" data-path="probabilités.html"><a href="probabilités.html#sec:GPD"><i class="fa fa-check"></i><b>2.6</b> Distributions des valeurs extrêmes : dépassements de seuil</a></li>
+<li class="chapter" data-level="2.6" data-path="probabilités.html"><a href="probabilités.html#sec:GPD"><i class="fa fa-check"></i><b>2.6</b> Distributions des valeurs extrêmes : dépassements de seuil</a>
+<ul>
+<li class="chapter" data-level="2.6.1" data-path="probabilités.html"><a href="probabilités.html#définitions-1"><i class="fa fa-check"></i><b>2.6.1</b> Définitions</a></li>
+<li class="chapter" data-level="2.6.2" data-path="probabilités.html"><a href="probabilités.html#justification-théorique-2"><i class="fa fa-check"></i><b>2.6.2</b> Justification théorique</a></li>
+</ul></li>
 </ul></li>
 <li class="chapter" data-level="3" data-path="inférence.html"><a href="inférence.html"><i class="fa fa-check"></i><b>3</b> Inférence</a>
 <ul>
@@ -177,7 +156,13 @@ div.csl-indent {
 </ul></li>
 <li class="chapter" data-level="6" data-path="annexes.html"><a href="annexes.html"><i class="fa fa-check"></i><b>6</b> Annexes</a>
 <ul>
-<li class="chapter" data-level="6.1" data-path="annexes.html"><a href="annexes.html#annexe:distributions"><i class="fa fa-check"></i><b>6.1</b> Distributions usuelles</a></li>
+<li class="chapter" data-level="6.1" data-path="annexes.html"><a href="annexes.html#annexe:distributions"><i class="fa fa-check"></i><b>6.1</b> Distributions usuelles</a>
+<ul>
+<li class="chapter" data-level="6.1.1" data-path="annexes.html"><a href="annexes.html#distribution-de-bernoulli"><i class="fa fa-check"></i><b>6.1.1</b> Distribution de Bernoulli</a></li>
+<li class="chapter" data-level="6.1.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale"><i class="fa fa-check"></i><b>6.1.2</b> Distribution Binomiale</a></li>
+<li class="chapter" data-level="6.1.3" data-path="annexes.html"><a href="annexes.html#distribution-de-poisson"><i class="fa fa-check"></i><b>6.1.3</b> Distribution de Poisson</a></li>
+<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.4</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
+</ul></li>
 <li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a></li>
 <li class="chapter" data-level="6.3" data-path="annexes.html"><a href="annexes.html#annexe:tests"><i class="fa fa-check"></i><b>6.3</b> Tests statistiques</a></li>
 </ul></li>
@@ -206,6 +191,130 @@ div.csl-indent {
 <h1><span class="header-section-number">Chapitre 6</span> Annexes<a href="annexes.html#annexes" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="annexe:distributions" class="section level2 hasAnchor" number="6.1">
 <h2><span class="header-section-number">6.1</span> Distributions usuelles<a href="annexes.html#annexe:distributions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="distribution-de-bernoulli" class="section level3 hasAnchor" number="6.1.1">
+<h3><span class="header-section-number">6.1.1</span> Distribution de Bernoulli<a href="annexes.html#distribution-de-bernoulli" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire discrète <span class="math inline">\(X\)</span> prenant pour valeur 0 (« échec ») ou 1 (« succès »).</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim Be(p)\)</span></p>
+<p><strong>Paramètres</strong> : probabilité de succès <span class="math inline">\(p\)</span></p>
+<p><strong>Loi de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+\Pr(X=1)&amp;=p\\
+\Pr(X=0)&amp;=1-p
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+\Pr(X \leq  k)=
+\begin{cases}
+0 &amp;\text{ si } k&lt;0 \\
+1-p &amp;\text{ si } 0 \leq k&lt;1 \\
+1 &amp;\text{ si } k \geq 1 \\
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=p\\
+Var(X)&amp;=p(1-p)
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:Be"></span>
+<img src="_main_files/figure-html/Be-1.png" alt="Illustration de la loi de Bernouilli." width="100%" />
+<p class="caption">
+Figure 6.1: Illustration de la loi de Bernouilli.
+</p>
+</div>
+</div>
+<div id="distribution-binomiale" class="section level3 hasAnchor" number="6.1.2">
+<h3><span class="header-section-number">6.1.2</span> Distribution Binomiale<a href="annexes.html#distribution-binomiale" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire discrète <span class="math inline">\(X\)</span> prenant des valeurs entières, et représentant le nombre de succès enregistrés au cours de <span class="math inline">\(n\)</span> expériences de Bernoulli indépendantes.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim Bin(n,p)\)</span></p>
+<p><strong>Paramètres</strong> : nombre d’expériences <span class="math inline">\(n&gt;0\)</span>, probabilité de succès <span class="math inline">\(p\)</span></p>
+<p><strong>Loi de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+\Pr(X=k)=\binom{n}{k} p^k (1-p)^{n-k}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+\Pr(X \leq  k)= \sum_{i=0}^k \binom{n}{i} p^i (1-p)^{n-i}
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=np\\
+Var(X)&amp;=np(1-p)
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:Bin"></span>
+<img src="_main_files/figure-html/Bin-1.png" alt="Illustration de la loi Binomiale" width="100%" />
+<p class="caption">
+Figure 6.2: Illustration de la loi Binomiale
+</p>
+</div>
+</div>
+<div id="distribution-de-poisson" class="section level3 hasAnchor" number="6.1.3">
+<h3><span class="header-section-number">6.1.3</span> Distribution de Poisson<a href="annexes.html#distribution-de-poisson" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire discrète <span class="math inline">\(X\)</span> prenant des valeurs entières.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim \mathcal{P}(\tau)\)</span></p>
+<p><strong>Paramètres</strong> : taux (nombre moyen) d’occurrences <span class="math inline">\(\tau&gt;0\)</span></p>
+<p><strong>Loi de probabilité</strong></p>
+<p><span class="math display">\[\begin{align*}
+\Pr(X=k)= \exp(-\tau) \frac{\tau^k}{k!}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+\Pr(X\leq k)= \exp(-\tau) \sum_{i=0}^{k}\frac{\tau^i}{i!}
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=\tau\\
+Var(X)&amp;=\tau
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:Poisson"></span>
+<img src="_main_files/figure-html/Poisson-1.png" alt="Illustration de la loi de Poisson" width="100%" />
+<p class="caption">
+Figure 6.3: Illustration de la loi de Poisson
+</p>
+</div>
+</div>
+<div id="distribution-généralisée-des-valeurs-extrêmes-gev" class="section level3 hasAnchor" number="6.1.4">
+<h3><span class="header-section-number">6.1.4</span> Distribution généralisée des valeurs extrêmes (GEV)<a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Utilisée pour une variable aléatoire réelle <span class="math inline">\(Y\)</span>.</p>
+<p><strong>Notation</strong> : <span class="math inline">\(X \sim GEV(\mu,\lambda,\xi)\)</span></p>
+<p><strong>Paramètres</strong> : paramètre de position <span class="math inline">\(\mu\)</span>, paramètre d’échelle <span class="math inline">\(\lambda&gt;0\)</span>, paramètre de forme <span class="math inline">\(\xi \neq 0\)</span></p>
+<p><strong>Loi de probabilité</strong></p>
+<p>Soit <span class="math inline">\(z=1-\frac{\xi(x-\mu)}{\lambda}\)</span></p>
+<p><span class="math display">\[\begin{align*}
+f(x)=
+\begin{cases}
+\frac{1}{\lambda} z^{\frac{1}{\xi}-1} \exp \left( - z^{\frac{1}{\xi}}\right) &amp;\text{ si } z &gt; 0 \\
+0 &amp;\text{ sinon}
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction de répartition</strong></p>
+<p><span class="math display">\[\begin{align*}
+F(x)=
+\begin{cases}
+0  &amp;\text{ si } z&lt;0 \text{ et } \xi&lt;0 \\
+1  &amp;\text{ si } z&lt;0 \text{ et } \xi&gt;0 \\
+\exp \left( - z^{\frac{1}{\xi}}\right) &amp;\text{ sinon }
+\end{cases}
+\end{align*}\]</span></p>
+<p><strong>Fonction quantile</strong></p>
+<p><span class="math display">\[\begin{align*}
+Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)
+\end{align*}\]</span></p>
+<p><strong>Espérance / variance</strong></p>
+<p><span class="math display">\[\begin{align*}
+E(X)&amp;=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi &gt; -1 \text{)}\\
+Var(X)&amp;=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi &gt;  -\frac{1}{2} \text{)}
+\end{align*}\]</span></p>
+<p><strong>Illustration</strong></p>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:GEV"></span>
+<img src="_main_files/figure-html/GEV-1.png" alt="Illustration de la loi GEV" width="100%" />
+<p class="caption">
+Figure 6.4: Illustration de la loi GEV
+</p>
+</div>
+</div>
 </div>
 <div id="annexe:estimateurs" class="section level2 hasAnchor" number="6.2">
 <h2><span class="header-section-number">6.2</span> Estimateurs usuels<a href="annexes.html#annexe:estimateurs" class="anchor-section" aria-label="Anchor link to header"></a></h2>

@@ -2,6 +2,282 @@
 
 ## Distributions usuelles {#annexe:distributions}
 
+### Distribution de Bernoulli
+
+Utilisée pour une variable aléatoire discrète $X$ prenant pour valeur 0 (« échec ») ou 1 (« succès »).
+
+**Notation** : $X \sim Be(p)$
+
+**Paramètres** : probabilité de succès $p$
+
+**Loi de probabilité** 
+
+\begin{align*}
+\Pr(X=1)&=p\\
+\Pr(X=0)&=1-p
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+\Pr(X \leq  k)=
+\begin{cases}
+0 &\text{ si } k<0 \\
+1-p &\text{ si } 0 \leq k<1 \\
+1 &\text{ si } k \geq 1 \\
+\end{cases}
+\end{align*}
+
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=p\\
+Var(X)&=p(1-p)
+\end{align*}
+
+**Illustration** 
+
+```{r Be, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi de Bernouilli.", out.width='100%',warning=FALSE}
+x=c(-0.2,0,1,1.2)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dbinom(x,1,0.9),dbinom(x,1,0.5),dbinom(x,1,0.25))
+DF$cdf=c(pbinom(x,1,0.9),pbinom(x,1,0.5),pbinom(x,1,0.25))
+DF$dist=rep(c('Be(0.9)','Be(0.5)','Be(0.25)'),each=length(x))
+g1=ggplot(DF)+
+  geom_col(aes(x,pdf,fill=dist),position=position_dodge())+
+  scale_fill_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='k',y='Pr(X=k)',title='(a) Loi de probabilité')
+g2=ggplot(DF)+
+  geom_step(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='k',y='Pr(X≤k)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rbinom(n,1,0.9),rbinom(n,1,0.5),rbinom(n,1,0.25)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('Be(0.9)','Be(0.5)','Be(0.25)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist,size=dist))+
+  scale_size_discrete(guide=NULL)+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
+### Distribution Binomiale
+
+Utilisée pour une variable aléatoire discrète $X$ prenant des valeurs entières, et représentant le nombre de succès enregistrés au cours de $n$ expériences de Bernoulli indépendantes. 
+
+**Notation** : $X \sim Bin(n,p)$
+
+**Paramètres** : nombre d’expériences $n>0$, probabilité de succès $p$
+
+**Loi de probabilité** 
+
+\begin{align*}
+\Pr(X=k)=\binom{n}{k} p^k (1-p)^{n-k}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+\Pr(X \leq  k)= \sum_{i=0}^k \binom{n}{i} p^i (1-p)^{n-i} 
+\end{align*}
+
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=np\\
+Var(X)&=np(1-p)
+\end{align*}
+
+**Illustration** 
+
+```{r Bin, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi Binomiale", out.width='100%',warning=FALSE}
+x=-1:30
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dbinom(x,20,0.5),dbinom(x,20,0.1),dbinom(x,40,0.5))
+DF$cdf=c(pbinom(x,20,0.5),pbinom(x,20,0.1),pbinom(x,40,0.5))
+DF$dist=rep(c('Bin(20,05)','Be(20,0.1)','Be(40,0.5)'),each=length(x))
+g1=ggplot(DF)+
+  geom_col(aes(x,pdf,fill=dist),position=position_dodge())+
+  scale_fill_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='k',y='Pr(X=k)',title='(a) Loi de probabilité')
+g2=ggplot(DF)+
+  geom_step(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='k',y='Pr(X≤k)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rbinom(n,20,0.5),rbinom(n,20,0.1),rbinom(n,40,0.5)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('Bin(20,05)','Be(20,0.1)','Be(40,0.5)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist,size=dist))+
+  scale_size_discrete(guide=NULL)+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
+### Distribution de Poisson
+
+Utilisée pour une variable aléatoire discrète $X$ prenant des valeurs entières.
+
+**Notation** : $X \sim \mathcal{P}(\tau)$
+
+**Paramètres** : taux (nombre moyen) d'occurrences $\tau>0$
+
+**Loi de probabilité** 
+
+\begin{align*}
+\Pr(X=k)= \exp(-\tau) \frac{\tau^k}{k!}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+\Pr(X\leq k)= \exp(-\tau) \sum_{i=0}^{k}\frac{\tau^i}{i!}
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=\tau\\
+Var(X)&=\tau
+\end{align*}
+
+**Illustration** 
+
+```{r Poisson, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi de Poisson", out.width='100%',warning=FALSE}
+x=-1:30
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dpois(x,1),dpois(x,10),dpois(x,20))
+DF$cdf=c(ppois(x,1),ppois(x,10),ppois(x,20))
+DF$dist=rep(c('P(1)','P(10)','P(20)'),each=length(x))
+g1=ggplot(DF)+
+  geom_col(aes(x,pdf,fill=dist),position=position_dodge())+
+  scale_fill_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='k',y='Pr(X=k)',title='(a) Loi de probabilité')
+g2=ggplot(DF)+
+  geom_step(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='k',y='Pr(X≤k)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rpois(n,1),rpois(n,10),rpois(n,20)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('P(1)','P(10)','P(20)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist,size=dist))+
+  scale_size_discrete(guide=NULL)+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
+### Distribution généralisée des valeurs extrêmes (GEV)
+
+Utilisée pour une variable aléatoire réelle $Y$.
+
+**Notation** : $X \sim GEV(\mu,\lambda,\xi)$
+
+**Paramètres** : paramètre de position $\mu$, paramètre d’échelle $\lambda>0$, paramètre de forme $\xi \neq 0$
+
+**Loi de probabilité** 
+
+Soit $z=1-\frac{\xi(x-\mu)}{\lambda}$
+
+\begin{align*}
+f(x)= 
+\begin{cases}
+\frac{1}{\lambda} z^{\frac{1}{\xi}-1} \exp \left( - z^{\frac{1}{\xi}}\right) &\text{ si } z > 0 \\
+0 &\text{ sinon}
+\end{cases}
+\end{align*}
+
+**Fonction de répartition**
+
+\begin{align*}
+F(x)= 
+\begin{cases}
+0  &\text{ si } z<0 \text{ et } \xi<0 \\
+1  &\text{ si } z<0 \text{ et } \xi>0 \\
+\exp \left( - z^{\frac{1}{\xi}}\right) &\text{ sinon }
+\end{cases}
+\end{align*}
+
+**Fonction quantile**
+
+\begin{align*}
+Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)
+\end{align*}
+
+**Espérance / variance** 
+
+\begin{align*}
+E(X)&=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi > -1 \text{)}\\
+Var(X)&=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi >  -\frac{1}{2} \text{)}
+\end{align*}
+
+**Illustration** 
+
+```{r GEV, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi GEV", out.width='100%',warning=FALSE}
+x=seq(0,300)
+DF=data.frame(x=rep(x,3))
+DF$pdf=c(dgev(x,100,25,0.2),dgev(x,100,25,0),dgev(x,100,25,-0.2))
+DF$cdf=c(pgev(x,100,25,0.2),pgev(x,100,25,0),pgev(x,100,25,-0.2))
+DF$dist=rep(c('GEV(100,25,-0.2)','Gu(100,25)','GEV(100,25,0.2)'),each=length(x))
+g1=ggplot(DF)+
+  geom_line(aes(x,pdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='f(x)',title='(a) Densité de probabilité')
+g2=ggplot(DF)+
+  geom_line(aes(x,cdf,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
+  labs(x='x',y='F(x)',title='(b) Fonction de répartition')
+n=50
+DF=data.frame(x=c(rgev(n,100,25,0.2),rgev(n,100,25,0),rgev(n,100,25,-0.2)))
+DF$i=rep(1:n,3)
+DF$dist=rep(c('GEV(100,25,-0.2)','Gu(100,25)','GEV(100,25,0.2)'),each=n)
+g3=ggplot(DF)+
+  geom_point(aes(i,x,color=dist))+
+  scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
+  labs(x='index',y='x',title='(c) Simulations')
+final=wrap_plots(g1+g2,g3,nrow=2)
+final=final&
+  theme_bw()&
+  theme(panel.grid=element_blank(),
+        legend.position='bottom',
+        legend.background=element_rect(linewidth=0.2,color='black'))
+print(final) 
+```
+
+\FloatBarrier
+
 ## Estimateurs usuels {#annexe:estimateurs}
 
 ## Tests statistiques {#annexe:tests}

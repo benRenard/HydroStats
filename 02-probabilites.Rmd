@@ -453,7 +453,7 @@ Par rapport à l’échantillonnage par la méthode MAXAN, l’échantillonnage 
 
 La Figure \@ref(fig:poisson) illustre la loi de probabilité et la fonction de répartition d'une loi de Poisson.
 
-```{r poisson, echo=FALSE, fig.align='center', fig.asp=0.5, fig.cap="Exemples de lois de probabilté (gauche) et de fonctions de répartition (droite) pour la loi de Poisson", out.width='100%',warning=FALSE}
+```{r poisson, echo=FALSE, fig.align='center', fig.asp=0.5, fig.cap="Exemples de lois de probabilité (gauche) et de fonctions de répartition (droite) pour la loi de Poisson", out.width='100%',warning=FALSE}
 x=seq(-1,12)
 DF=data.frame(x=rep(x,3))
 DF$pdf=c(dpois(x,1),dpois(x,2),dpois(x,5))
