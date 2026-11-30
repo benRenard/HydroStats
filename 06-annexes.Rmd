@@ -39,6 +39,7 @@ Var(X)&=p(1-p)
 **Illustration** 
 
 ```{r Be, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi de Bernouilli.", out.width='100%',warning=FALSE}
+set.seed(123456) 
 x=c(-0.2,0,1,1.2)
 DF=data.frame(x=rep(x,3))
 DF$pdf=c(dbinom(x,1,0.9),dbinom(x,1,0.5),dbinom(x,1,0.25))
@@ -248,9 +249,9 @@ Var(X)&=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+
 ```{r GEV, echo=FALSE, fig.align='center', fig.asp=0.85, fig.cap="Illustration de la loi GEV", out.width='100%',warning=FALSE}
 x=seq(0,300)
 DF=data.frame(x=rep(x,3))
-DF$pdf=c(dgev(x,100,25,0.2),dgev(x,100,25,0),dgev(x,100,25,-0.2))
-DF$cdf=c(pgev(x,100,25,0.2),pgev(x,100,25,0),pgev(x,100,25,-0.2))
-DF$dist=rep(c('GEV(100,25,-0.2)','Gu(100,25)','GEV(100,25,0.2)'),each=length(x))
+DF$pdf=c(dgev(x,100,25,0.3),dgev(x,100,25,0),dgev(x,100,25,-0.3))
+DF$cdf=c(pgev(x,100,25,0.3),pgev(x,100,25,0),pgev(x,100,25,-0.3))
+DF$dist=rep(c('GEV(100,25,-0.3)','Gu(100,25)','GEV(100,25,0.3)'),each=length(x))
 g1=ggplot(DF)+
   geom_line(aes(x,pdf,color=dist))+
   scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
@@ -260,9 +261,9 @@ g2=ggplot(DF)+
   scale_color_manual(NULL,values=c(myblue,myred,mygreen),guide=NULL)+
   labs(x='x',y='F(x)',title='(b) Fonction de répartition')
 n=50
-DF=data.frame(x=c(rgev(n,100,25,0.2),rgev(n,100,25,0),rgev(n,100,25,-0.2)))
+DF=data.frame(x=c(rgev(n,100,25,0.3),rgev(n,100,25,0),rgev(n,100,25,-0.3)))
 DF$i=rep(1:n,3)
-DF$dist=rep(c('GEV(100,25,-0.2)','Gu(100,25)','GEV(100,25,0.2)'),each=n)
+DF$dist=rep(c('GEV(100,25,-0.3)','Gu(100,25)','GEV(100,25,0.3)'),each=n)
 g3=ggplot(DF)+
   geom_point(aes(i,x,color=dist))+
   scale_color_manual(NULL,values=c(myblue,myred,mygreen))+
