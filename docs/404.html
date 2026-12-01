@@ -23,7 +23,7 @@
 <meta name="author" content="Benjamin Renard" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -58,6 +58,29 @@
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -131,9 +154,9 @@
 <li class="chapter" data-level="3.1" data-path="inférence.html"><a href="inférence.html#sec:estimation"><i class="fa fa-check"></i><b>3.1</b> Estimation de paramètres</a>
 <ul>
 <li class="chapter" data-level="3.1.1" data-path="inférence.html"><a href="inférence.html#principes-de-lestimation"><i class="fa fa-check"></i><b>3.1.1</b> Principes de l’estimation</a></li>
-<li class="chapter" data-level="3.1.2" data-path="inférence.html"><a href="inférence.html#formulaire-des-estimateurs-usuels"><i class="fa fa-check"></i><b>3.1.2</b> Formulaire des estimateurs usuels</a></li>
-<li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-des-moments"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode des moments</a></li>
-<li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.4</b> Estimation par la méthode du maximum de vraisemblance</a></li>
+<li class="chapter" data-level="3.1.2" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-des-moments"><i class="fa fa-check"></i><b>3.1.2</b> Estimation par la méthode des moments</a></li>
+<li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode du maximum de vraisemblance</a></li>
+<li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#autres-méthodes-destimation"><i class="fa fa-check"></i><b>3.1.4</b> Autres méthodes d’estimation</a></li>
 </ul></li>
 <li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Estimation de débits caractéristiques</a>
 <ul>
@@ -168,7 +191,19 @@
 <li class="chapter" data-level="6.1.9" data-path="annexes.html"><a href="annexes.html#distribution-de-pareto-généralisée-gpd"><i class="fa fa-check"></i><b>6.1.9</b> Distribution de Pareto généralisée (GPD)</a></li>
 <li class="chapter" data-level="6.1.10" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.10</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
 </ul></li>
-<li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a></li>
+<li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="annexes.html"><a href="annexes.html#distribution-de-bernouilli-bep"><i class="fa fa-check"></i><b>6.2.1</b> Distribution de Bernouilli <span class="math inline">\(Be(p)\)</span></a></li>
+<li class="chapter" data-level="6.2.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale-binnp"><i class="fa fa-check"></i><b>6.2.2</b> Distribution binomiale <span class="math inline">\(Bin(n,p)\)</span></a></li>
+<li class="chapter" data-level="6.2.3" data-path="annexes.html"><a href="annexes.html#distribution-de-poisson-mathcalptau"><i class="fa fa-check"></i><b>6.2.3</b> Distribution de Poisson <span class="math inline">\(\mathcal{P}(\tau)\)</span></a></li>
+<li class="chapter" data-level="6.2.4" data-path="annexes.html"><a href="annexes.html#distribution-uniforme-uab"><i class="fa fa-check"></i><b>6.2.4</b> Distribution Uniforme <span class="math inline">\(U(a,b)\)</span></a></li>
+<li class="chapter" data-level="6.2.5" data-path="annexes.html"><a href="annexes.html#distribution-normale-mathcalnmusigma"><i class="fa fa-check"></i><b>6.2.5</b> Distribution Normale <span class="math inline">\(\mathcal{N}(\mu,\sigma)\)</span></a></li>
+<li class="chapter" data-level="6.2.6" data-path="annexes.html"><a href="annexes.html#distribution-log-normale-mathcallnmusigma"><i class="fa fa-check"></i><b>6.2.6</b> Distribution log-normale <span class="math inline">\(\mathcal{LN}(\mu,\sigma)\)</span></a></li>
+<li class="chapter" data-level="6.2.7" data-path="annexes.html"><a href="annexes.html#distribution-exponentielle-expx_0lambda"><i class="fa fa-check"></i><b>6.2.7</b> Distribution exponentielle <span class="math inline">\(Exp(x_0,\lambda)\)</span></a></li>
+<li class="chapter" data-level="6.2.8" data-path="annexes.html"><a href="annexes.html#distribution-de-gumbel-gumulambda"><i class="fa fa-check"></i><b>6.2.8</b> Distribution de Gumbel <span class="math inline">\(Gu(\mu,\lambda)\)</span></a></li>
+<li class="chapter" data-level="6.2.9" data-path="annexes.html"><a href="annexes.html#distribution-de-pareto-généralisée-gpdx_0lambdaxi"><i class="fa fa-check"></i><b>6.2.9</b> Distribution de Pareto généralisée <span class="math inline">\(GPD(x_0,\lambda,\xi)\)</span></a></li>
+<li class="chapter" data-level="6.2.10" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gevmulambdaxi"><i class="fa fa-check"></i><b>6.2.10</b> Distribution généralisée des valeurs extrêmes <span class="math inline">\(GEV(\mu,\lambda,\xi)\)</span></a></li>
+</ul></li>
 <li class="chapter" data-level="6.3" data-path="annexes.html"><a href="annexes.html#annexe:tests"><i class="fa fa-check"></i><b>6.3</b> Tests statistiques</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>

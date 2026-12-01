@@ -97,7 +97,7 @@
 
 \title{Probabilités et Statistiques appliquées à l'Hydrologie}
 \author{Benjamin Renard}
-\date{2026-11-30}
+\date{2026-12-01}
 
 \begin{document}
 \maketitle
@@ -681,7 +681,7 @@ Le chapitre précédent a permis de présenter quelques méthodes permettant de 
 
 La théorie des probabilités fournit un cadre général pour décrire les caractéristiques de variables «~génératrices~» de données. La puissance de cette théorie tient à sa généralité. En contrepartie, la définition même du terme «~probabilité~» fait appel à des notions mathématiques trop élaborées pour être présentées dans ce cours si l'on souhaite être totalement rigoureux du point de vue mathématique. Nous nous contenterons donc d'étudier une version «~allégée~» de la théorie probabiliste, qui sera néanmoins amplement suffisante en pratique.
 
-Cette seconde section est organisée de la manière suivante. Dans un premier temps, les principales motivations conduisant à s'intéresser au cadre probabiliste seront présentées (section \ref{motivations}). Les notions de base seront ensuite définies (section \ref{sec:theorie-proba}), avant de présenter plus en détail quelques distributions fréquemment utilisées en hydrologie~: la loi de Gauss ou loi normale (section \ref{sec:gauss}), la loi log-normale (section \ref{sec:logN}), et les lois de valeurs extrêmes (sections \ref{sec:GEV}-\ref{sec:GPD}). Un résumé d'autres distributions usuelles est également fourni en Annexe \ref{annexe:distributions}.
+Ce second chapitre est organisé de la manière suivante. Dans un premier temps, les principales motivations conduisant à s'intéresser au cadre probabiliste seront présentées (section \ref{motivations}). Les notions de base seront ensuite définies (section \ref{sec:theorie-proba}), avant de présenter plus en détail quelques distributions fréquemment utilisées en hydrologie~: la loi de Gauss ou loi normale (section \ref{sec:gauss}), la loi log-normale (section \ref{sec:logN}), et les lois de valeurs extrêmes (sections \ref{sec:GEV}-\ref{sec:GPD}). Un résumé d'autres distributions usuelles est également fourni en Annexe \ref{annexe:distributions}.
 
 \section{Motivations}\label{motivations}
 
@@ -1053,21 +1053,50 @@ L'utilisation du couple loi de Poisson + loi GPD pour la modélisation des dépa
 
 \chapter{Inférence}\label{infuxe9rence}
 
-Ce chapitre présente quelques méthodes pour l'estimation des paramètres des distributions présentées dans le chapitre précédent. Un résumé des estimateurs classiques est également fourni en Annexe \ref{annexe:estimateurs}.
+Le chapitre 1 présentait ``le monde de données'' tandis que le chapitre 2 présentait ``le monde des probabilités''. Ce troisième chapitre fait le lien entre ces deux mondes en s'intéressant à l'\textbf{inférence statistique}, c'est à dire à l'utilisation des données observées pour apprendre les propriétés probabilistes des variables aléatoires ayant généré ces données.
 
-\section{Estimation de paramètres}\label{estimation-de-paramuxe8tres}
+En pratique, cet apprentissage se fait via l'estimation des paramètres des distributions présentées au chapitre précédent. La théorie de l'estimation est un domaine important et vaste des Statistiques. Nous n'en aborderons que quelques aspects, en expliquant comment mesurer la qualité d'un estimateur et en présentant quelques méthodes d'estimation très utilisées en pratique (section \ref{sec:estimation}). Nous décrirons ensuite comment ces méthodes s'appliquent à l'estimation de débits caractéristiques \ref{sec:QT}).
+
+\section{Estimation de paramètres}\label{sec:estimation}
 
 \subsection{Principes de l'estimation}\label{principes-de-lestimation}
 
-\subsection{Formulaire des estimateurs usuels}\label{formulaire-des-estimateurs-usuels}
+Soit \((x_1,\ldots,x_n)\) un échantillon d'observations iid réalisations de variables aléatoires \((X_1,\ldots,X_n)\). Il est fréquent d'avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex.~: la crue maximale annuelle suit une loi GEV). On peut donc supposer que l'échantillon est issu d'une certaine loi, de densité \(f\) paramétrée par un certain nombre de paramètres, notés sous forme vectorielle \(\boldsymbol{\theta}\). Cette densité est notée \(f(x;\boldsymbol{\theta})\). Par exemple, pour une loi normale, \(\boldsymbol{\theta}=(\mu,\sigma)\). La question est donc à présent d'\textbf{estimer} la valeur des paramètres à partir des données observées. Pour cela, on utilise des statistiques particulières \(T_n=g(X_1,\ldots,X_n)\), appelées estimateurs. Un ``bon'' estimateur doit satisfaire à un certain nombre de critères, parmi lequels on peut citer~:
+
+\begin{itemize}
+\tightlist
+\item
+  La \textbf{convergence}~: si \(T_n\) est un estimateur d'un paramètre \(\alpha\), obtenu à partir d'un échantillon de taille \(n\), alors il est souhaitable que \(T_n \underset{n \to \infty}{\longrightarrow}\alpha\) (intuitivement, quand l'échantillon tend vers la population, on retrouve la vraie valeur).
+\item
+  L'\textbf{absence de biais}~: \(E(T_n)=\alpha\) (intuitivement, en moyenne sur un nombre infinis d'échantillons, on retrouve la vraie valeur).
+\item
+  La \textbf{précision}~: \(E\left((T_n-\alpha)^2\right)\), l'erreur quadratique moyenne, est minimale.
+\end{itemize}
+
+La difficulté de la théorie de l'estimation tient au fait qu'il n'est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n'y a donc pas, en général, d'unique ``meilleur'' estimateur. Les Statistiques proposent donc plusieurs méthodes d'estimation génériques, qui conduisent à des formules potentiellement différentes pour estimer les paramètres d'une même distribution. Les plus classiques sont l'estimation par la méthodes des moments et du maximum de vraisemblance, qui seront détaillées dans les deux prochaines sections. La lecture de ces deux sections n'est pas indispensable pour comprendre la suite de cette formation : la personne ne souhaitant pas rentrer dans le détail de ces techniques pourra se contenter d'en utiliser le résultat, qui prend la forme d'un formulaire des estimateurs usuels et qui est fourni en Annexe \ref{annexe:estimateurs}.
 
 \subsection{Estimation par la méthode des moments}\label{estimation-par-la-muxe9thode-des-moments}
 
 \subsection{Estimation par la méthode du maximum de vraisemblance}\label{estimation-par-la-muxe9thode-du-maximum-de-vraisemblance}
 
-\subsection{Quel estimateur choisir~?}\label{quel-estimateur-choisir}
+En général, l'estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d'en déterminer les propriétés asymptotiques (loi, variance). En contrepartie, les calculs détaillés ci-dessus sont souvent inextricables à la main dans des cas plus compliqués, il faut donc recourir à des méthodes d'optimisation numérique, qui ne garantissent d'ailleurs pas la convergence vers un minimum absolu.
 
-\section{Estimation de débits caractéristiques}\label{estimation-de-duxe9bits-caractuxe9ristiques}
+\subsection{Autres méthodes d'estimation}\label{autres-muxe9thodes-destimation}
+
+Il existe de nombreuses autres méthodes d'estimation, mais deux méritent d'être spécifiquement citées dans le cadre de cette formation :
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  l'approche des L-moments (\citet{Hosking1997}) est une variante de la méthode des moments, et est la méthode d'estimation par défaut utilisée dans l'\href{https://hydro.eaufrance.fr/}{HydroPortail}, car des travaux ont montré qu'il s'agissait d'une des méthodes le plus robustes (\citet{Renard2016}).
+\item
+  l'estimation Bayesienne (\citet{Gelman2004}) permet de prendre en compte une information a priori sur les paramètres à estimer. L'utilisation la plus courante de cette information est de contraindre le paramètre de forme \(\xi\) des distributions à trois paramètres GEV et GPD. Ce paramètre est en effet difficile à estimer, surtout avec des échantillons de taille réduite, mais l'expérience montre que dans le cas des crues, il varie principalement entre -0.3 et 0.3. Cette contrainte peut être utilisée avec une distribution a priori, évitant ainsi une valeur estimée de \(\xi\) fantaisiste sur de petits échantillons.
+\end{enumerate}
+
+Ces deux approches sont décrites plus en détail dans \href{https://hal.inrae.fr/hal-02605315}{ce rapport} (\citet{Renard2016b}) et sont disponibles dans le package R \href{https://github.com/benRenard/HydroPortailStats}{HydroPortailStats} (ainsi que les méthodes des moments et du maximum de vraisemblance).
+
+\section{Estimation de débits caractéristiques}\label{sec:QT}
 
 \subsection{Quantiles et périodes de retour}\label{quantiles-et-puxe9riodes-de-retour}
 
@@ -1597,6 +1626,110 @@ Var(X)&=\left( \frac{\lambda}{\xi} \right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+
 \FloatBarrier
 
 \section{Estimateurs usuels}\label{annexe:estimateurs}
+
+Dans toute cette section, \(\bar{x}\) désigne la moyenne empirique des observations \((x_1,\ldots,x_n)\), \(s_x\) l'écart-type empirique et \(a_x\) le coefficient d'asymétrie empirique.
+
+\subsection{\texorpdfstring{Distribution de Bernouilli \(Be(p)\)}{Distribution de Bernouilli Be(p)}}\label{distribution-de-bernouilli-bep}
+
+Exemple: Dépassement de seuil
+
+\textbf{Moments}: \(\hat{p}=\bar{x}\)
+
+\textbf{Max. de vraisemblance}: idem
+
+\subsection{\texorpdfstring{Distribution binomiale \(Bin(n,p)\)}{Distribution binomiale Bin(n,p)}}\label{distribution-binomiale-binnp}
+
+Exemple: Nombre de dépassements de seuil parmi \(n\) sites
+
+\(n\) supposé connu (nombre d'expériences).
+
+\textbf{Moments}: \(\hat{p}=\bar{x}/n\)
+
+\textbf{Max. de vraisemblance}: idem
+
+\subsection{\texorpdfstring{Distribution de Poisson \(\mathcal{P}(\tau)\)}{Distribution de Poisson \textbackslash mathcal\{P\}(\textbackslash tau)}}\label{distribution-de-poisson-mathcalptau}
+
+Example: Nombre annuel d'évènements de crue
+
+\textbf{Moments}: \(\hat{\tau}=\bar{x}\)
+
+\textbf{Max. de vraisemblance}: idem
+
+\subsection{\texorpdfstring{Distribution Uniforme \(U(a,b)\)}{Distribution Uniforme U(a,b)}}\label{distribution-uniforme-uab}
+
+\textbf{Moments}:
+\(\hat{a}=\bar{x}-\sqrt{3}s_x\) ; \(\hat{b}=\bar{x}+\sqrt{3}s_x\)
+
+\textbf{Max. de vraisemblance}:
+\(\hat{a}=\min(x_1,\ldots,x_n)\) ;
+\(\hat{b}=\max(x_1,\ldots,x_n)\)
+
+\subsection{\texorpdfstring{Distribution Normale \(\mathcal{N}(\mu,\sigma)\)}{Distribution Normale \textbackslash mathcal\{N\}(\textbackslash mu,\textbackslash sigma)}}\label{distribution-normale-mathcalnmusigma}
+
+Exemple: Moyenne annuelle
+
+\textbf{Moments}:
+\(\hat{\mu}=\bar{x}\) ;
+\(\hat{\sigma}=s_x\)
+
+\textbf{Max. de vraisemblance}: idem
+
+\subsection{\texorpdfstring{Distribution log-normale \(\mathcal{LN}(\mu,\sigma)\)}{Distribution log-normale \textbackslash mathcal\{LN\}(\textbackslash mu,\textbackslash sigma)}}\label{distribution-log-normale-mathcallnmusigma}
+
+Exemple: Minimum annuel des débits mensuels (QMNA)
+
+\textbf{Moments}:
+\(\hat{\mu}=\log(\bar{x})-\frac{1}{2}\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)\) ;
+\(\hat{\sigma}=\sqrt{\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)}\)
+
+\textbf{Max. de vraisemblance}: \(\hat{\mu}=\overline{\log(x)}\) ; \(\hat{\sigma}=s_{\log(x)}\)
+
+\subsection{\texorpdfstring{Distribution exponentielle \(Exp(x_0,\lambda)\)}{Distribution exponentielle Exp(x\_0,\textbackslash lambda)}}\label{distribution-exponentielle-expx_0lambda}
+
+Exemple: débit de crue SUPSEUIL
+
+\(x_0\) supposé connu (valeur du seuil).
+
+\textbf{Moments}: \(\hat{\lambda}=\bar{x}-x_0\)
+
+\textbf{Max. de vraisemblance}: idem
+
+\subsection{\texorpdfstring{Distribution de Gumbel \(Gu(\mu,\lambda)\)}{Distribution de Gumbel Gu(\textbackslash mu,\textbackslash lambda)}}\label{distribution-de-gumbel-gumulambda}
+
+Exemple: débit de crue MAXAN
+
+\textbf{Moments}:
+\(\hat{\lambda}=\frac{\sqrt{6}}{\pi}s_x\) ;
+\(\hat{\mu}=\bar{x}-\gamma \hat{\lambda} \text{, où } \gamma \approx 0.5772\)
+
+\textbf{Max. de vraisemblance}: pas d'expression analytique, optimisation numérique requise.
+
+\subsection{\texorpdfstring{Distribution de Pareto généralisée \(GPD(x_0,\lambda,\xi)\)}{Distribution de Pareto généralisée GPD(x\_0,\textbackslash lambda,\textbackslash xi)}}\label{distribution-de-pareto-guxe9nuxe9ralisuxe9e-gpdx_0lambdaxi}
+
+Exemple: débit de crue SUPSEUIL
+
+\(x_0\) supposé connu (valeur du seuil).
+
+\textbf{Moments}:
+\(\hat{\lambda}=\frac{1}{2}(\bar{x}-x_0) \left( \frac{(\bar{x}-x_0)^2}{s_x^2}+1\right)\) ;
+\(\hat{\xi}=\frac{1}{2} \left( \frac{(\bar{x}-x_0)^2}{s_x^2} - 1\right)\)
+
+\textbf{Max. de vraisemblance}: pas d'expression analytique, optimisation numérique requise.
+
+\subsection{\texorpdfstring{Distribution généralisée des valeurs extrêmes \(GEV(\mu,\lambda,\xi)\)}{Distribution généralisée des valeurs extrêmes GEV(\textbackslash mu,\textbackslash lambda,\textbackslash xi)}}\label{distribution-guxe9nuxe9ralisuxe9e-des-valeurs-extruxeames-gevmulambdaxi}
+
+Exemple: débit de crue MAXAN
+
+\textbf{Moments}:
+
+\(\hat{\xi}\) solution de (à résoudre numériquement) :
+\(-\frac{\hat{\xi}}{|\hat{\xi}|}\frac{\Gamma(3\hat{\xi}+1)-3\Gamma(\hat{\xi}+1)\Gamma(2\hat{\xi}+1)+2\Gamma^3(\hat{\xi}+1)}{\left(\Gamma(2\hat{\xi}+1)-\Gamma^2(\hat{\xi}+1)\right)^{3/2}}=a_x\)
+
+\(\hat{\lambda}=\frac{|\hat{\xi}|s_x}{ \left(\Gamma(2\hat{\xi}+1)-\Gamma^2(\hat{\xi}+1)\right)^{1/2}}\)
+
+\(\hat{\mu}=\bar{x}-\frac{\hat{\lambda}}{\hat{\xi}} \left( 1-\Gamma(\hat{\xi}+1) \right)\)
+
+\textbf{Max. de vraisemblance}: pas d'expression analytique, optimisation numérique requise.
 
 \section{Tests statistiques}\label{annexe:tests}
 

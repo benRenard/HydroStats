@@ -23,7 +23,7 @@
 <meta name="author" content="Benjamin Renard" />
 
 
-<meta name="date" content="2026-11-30" />
+<meta name="date" content="2026-12-01" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -58,6 +58,29 @@
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -131,9 +154,9 @@
 <li class="chapter" data-level="3.1" data-path="inférence.html"><a href="inférence.html#sec:estimation"><i class="fa fa-check"></i><b>3.1</b> Estimation de paramètres</a>
 <ul>
 <li class="chapter" data-level="3.1.1" data-path="inférence.html"><a href="inférence.html#principes-de-lestimation"><i class="fa fa-check"></i><b>3.1.1</b> Principes de l’estimation</a></li>
-<li class="chapter" data-level="3.1.2" data-path="inférence.html"><a href="inférence.html#formulaire-des-estimateurs-usuels"><i class="fa fa-check"></i><b>3.1.2</b> Formulaire des estimateurs usuels</a></li>
-<li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-des-moments"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode des moments</a></li>
-<li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.4</b> Estimation par la méthode du maximum de vraisemblance</a></li>
+<li class="chapter" data-level="3.1.2" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-des-moments"><i class="fa fa-check"></i><b>3.1.2</b> Estimation par la méthode des moments</a></li>
+<li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode du maximum de vraisemblance</a></li>
+<li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#autres-méthodes-destimation"><i class="fa fa-check"></i><b>3.1.4</b> Autres méthodes d’estimation</a></li>
 </ul></li>
 <li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Estimation de débits caractéristiques</a>
 <ul>
@@ -168,7 +191,19 @@
 <li class="chapter" data-level="6.1.9" data-path="annexes.html"><a href="annexes.html#distribution-de-pareto-généralisée-gpd"><i class="fa fa-check"></i><b>6.1.9</b> Distribution de Pareto généralisée (GPD)</a></li>
 <li class="chapter" data-level="6.1.10" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gev"><i class="fa fa-check"></i><b>6.1.10</b> Distribution généralisée des valeurs extrêmes (GEV)</a></li>
 </ul></li>
-<li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a></li>
+<li class="chapter" data-level="6.2" data-path="annexes.html"><a href="annexes.html#annexe:estimateurs"><i class="fa fa-check"></i><b>6.2</b> Estimateurs usuels</a>
+<ul>
+<li class="chapter" data-level="6.2.1" data-path="annexes.html"><a href="annexes.html#distribution-de-bernouilli-bep"><i class="fa fa-check"></i><b>6.2.1</b> Distribution de Bernouilli <span class="math inline">\(Be(p)\)</span></a></li>
+<li class="chapter" data-level="6.2.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale-binnp"><i class="fa fa-check"></i><b>6.2.2</b> Distribution binomiale <span class="math inline">\(Bin(n,p)\)</span></a></li>
+<li class="chapter" data-level="6.2.3" data-path="annexes.html"><a href="annexes.html#distribution-de-poisson-mathcalptau"><i class="fa fa-check"></i><b>6.2.3</b> Distribution de Poisson <span class="math inline">\(\mathcal{P}(\tau)\)</span></a></li>
+<li class="chapter" data-level="6.2.4" data-path="annexes.html"><a href="annexes.html#distribution-uniforme-uab"><i class="fa fa-check"></i><b>6.2.4</b> Distribution Uniforme <span class="math inline">\(U(a,b)\)</span></a></li>
+<li class="chapter" data-level="6.2.5" data-path="annexes.html"><a href="annexes.html#distribution-normale-mathcalnmusigma"><i class="fa fa-check"></i><b>6.2.5</b> Distribution Normale <span class="math inline">\(\mathcal{N}(\mu,\sigma)\)</span></a></li>
+<li class="chapter" data-level="6.2.6" data-path="annexes.html"><a href="annexes.html#distribution-log-normale-mathcallnmusigma"><i class="fa fa-check"></i><b>6.2.6</b> Distribution log-normale <span class="math inline">\(\mathcal{LN}(\mu,\sigma)\)</span></a></li>
+<li class="chapter" data-level="6.2.7" data-path="annexes.html"><a href="annexes.html#distribution-exponentielle-expx_0lambda"><i class="fa fa-check"></i><b>6.2.7</b> Distribution exponentielle <span class="math inline">\(Exp(x_0,\lambda)\)</span></a></li>
+<li class="chapter" data-level="6.2.8" data-path="annexes.html"><a href="annexes.html#distribution-de-gumbel-gumulambda"><i class="fa fa-check"></i><b>6.2.8</b> Distribution de Gumbel <span class="math inline">\(Gu(\mu,\lambda)\)</span></a></li>
+<li class="chapter" data-level="6.2.9" data-path="annexes.html"><a href="annexes.html#distribution-de-pareto-généralisée-gpdx_0lambdaxi"><i class="fa fa-check"></i><b>6.2.9</b> Distribution de Pareto généralisée <span class="math inline">\(GPD(x_0,\lambda,\xi)\)</span></a></li>
+<li class="chapter" data-level="6.2.10" data-path="annexes.html"><a href="annexes.html#distribution-généralisée-des-valeurs-extrêmes-gevmulambdaxi"><i class="fa fa-check"></i><b>6.2.10</b> Distribution généralisée des valeurs extrêmes <span class="math inline">\(GEV(\mu,\lambda,\xi)\)</span></a></li>
+</ul></li>
 <li class="chapter" data-level="6.3" data-path="annexes.html"><a href="annexes.html#annexe:tests"><i class="fa fa-check"></i><b>6.3</b> Tests statistiques</a></li>
 </ul></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
@@ -200,24 +235,29 @@
 <h2><span class="header-section-number">3.1</span> Estimation de paramètres<a href="inférence.html#sec:estimation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="principes-de-lestimation" class="section level3 hasAnchor" number="3.1.1">
 <h3><span class="header-section-number">3.1.1</span> Principes de l’estimation<a href="inférence.html#principes-de-lestimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon d’observations iid réalisations de variables aléatoires <span class="math inline">\((X_1,\ldots,X_n)\)</span>. Il est fréquent d’avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex. : la crue maximale annuelle suit une loi GEV). Nous allons donc supposer que l’échantillon est issu d’une certaine loi, de densité <span class="math inline">\(f\)</span> paramétrée par un certain nombre de paramètres, notés sous forme vectorielle <span class="math inline">\(\boldsymbol{\theta}\)</span>. Cette densité est notée <span class="math inline">\(f(x;\boldsymbol{\theta})\)</span>. Par exemple, pour une loi normale, <span class="math inline">\(\boldsymbol{\theta}=(\mu,\sigma)\)</span>. La question est donc à présent d’<strong>estimer</strong> la valeur des paramètres à partir des données observées. Pour cela, on utilise des statistiques particulières <span class="math inline">\(T_n=g(X_1,\ldots,X_n)\)</span>, appelées estimateurs. Nous réclamerons que ces estimateurs satisfassent à un certain nombre de critères garantissant leur qualité. Parmi ces critères, citons :</p>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon d’observations iid réalisations de variables aléatoires <span class="math inline">\((X_1,\ldots,X_n)\)</span>. Il est fréquent d’avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex. : la crue maximale annuelle suit une loi GEV). On peut donc supposer que l’échantillon est issu d’une certaine loi, de densité <span class="math inline">\(f\)</span> paramétrée par un certain nombre de paramètres, notés sous forme vectorielle <span class="math inline">\(\boldsymbol{\theta}\)</span>. Cette densité est notée <span class="math inline">\(f(x;\boldsymbol{\theta})\)</span>. Par exemple, pour une loi normale, <span class="math inline">\(\boldsymbol{\theta}=(\mu,\sigma)\)</span>. La question est donc à présent d’<strong>estimer</strong> la valeur des paramètres à partir des données observées. Pour cela, on utilise des statistiques particulières <span class="math inline">\(T_n=g(X_1,\ldots,X_n)\)</span>, appelées estimateurs. Un “bon” estimateur doit satisfaire à un certain nombre de critères, parmi lequels on peut citer :</p>
 <ul>
 <li>La <strong>convergence</strong> : si <span class="math inline">\(T_n\)</span> est un estimateur d’un paramètre <span class="math inline">\(\alpha\)</span>, obtenu à partir d’un échantillon de taille <span class="math inline">\(n\)</span>, alors il est souhaitable que <span class="math inline">\(T_n \underset{n \to \infty}{\longrightarrow}\alpha\)</span> (intuitivement, quand l’échantillon tend vers la population, on retrouve la vraie valeur).</li>
 <li>L’<strong>absence de biais</strong> : <span class="math inline">\(E(T_n)=\alpha\)</span> (intuitivement, en moyenne sur un nombre infinis d’échantillons, on retrouve la vraie valeur).</li>
 <li>La <strong>précision</strong> : <span class="math inline">\(E\left((T_n-\alpha)^2\right)\)</span>, l’erreur quadratique moyenne, est minimale.</li>
 </ul>
-<p>La difficulté de la théorie de l’estimation tient au fait qu’il n’est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n’y a donc pas, en général, de “meilleur” estimateur. Les Statistiques proposent donc plusieurs méthodes d’estimation génériques, parmis lesquelles on peut citer les estimateurs des moments ou du maximum de vraisemblance (qui seront détaillés ci-dessous), les estimateurs des L-moments (la méthode d’estimation par défaut de l’HydroPortail, (Hosking and Wallis 1997), et l’estimation Bayesienne (Gelman et al. 1995). Ces approches sont disponibles dans le logiciel utilisé en opérationnel par les services hydrométriques en France et sont décrites en détail dans ce rapport.</p>
+<p>La difficulté de la théorie de l’estimation tient au fait qu’il n’est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n’y a donc pas, en général, d’unique “meilleur” estimateur. Les Statistiques proposent donc plusieurs méthodes d’estimation génériques, qui conduisent à des formules potentiellement différentes pour estimer les paramètres d’une même distribution. Les plus classiques sont l’estimation par la méthodes des moments et du maximum de vraisemblance, qui seront détaillées dans les deux prochaines sections. La lecture de ces deux sections n’est pas indispensable pour comprendre la suite de cette formation : la personne ne souhaitant pas rentrer dans le détail de ces techniques pourra se contenter d’en utiliser le résultat, qui prend la forme d’un formulaire des estimateurs usuels et qui est fourni en Annexe <a href="annexes.html#annexe:estimateurs">6.2</a>.</p>
 </div>
-<div id="formulaire-des-estimateurs-usuels" class="section level3 hasAnchor" number="3.1.2">
-<h3><span class="header-section-number">3.1.2</span> Formulaire des estimateurs usuels<a href="inférence.html#formulaire-des-estimateurs-usuels" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Un résumé des estimateurs classiques est également fourni en Annexe <a href="annexes.html#annexe:estimateurs">6.2</a>.</p>
+<div id="estimation-par-la-méthode-des-moments" class="section level3 hasAnchor" number="3.1.2">
+<h3><span class="header-section-number">3.1.2</span> Estimation par la méthode des moments<a href="inférence.html#estimation-par-la-méthode-des-moments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 </div>
-<div id="estimation-par-la-méthode-des-moments" class="section level3 hasAnchor" number="3.1.3">
-<h3><span class="header-section-number">3.1.3</span> Estimation par la méthode des moments<a href="inférence.html#estimation-par-la-méthode-des-moments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-</div>
-<div id="estimation-par-la-méthode-du-maximum-de-vraisemblance" class="section level3 hasAnchor" number="3.1.4">
-<h3><span class="header-section-number">3.1.4</span> Estimation par la méthode du maximum de vraisemblance<a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="estimation-par-la-méthode-du-maximum-de-vraisemblance" class="section level3 hasAnchor" number="3.1.3">
+<h3><span class="header-section-number">3.1.3</span> Estimation par la méthode du maximum de vraisemblance<a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>En général, l’estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d’en déterminer les propriétés asymptotiques (loi, variance). En contrepartie, les calculs détaillés ci-dessus sont souvent inextricables à la main dans des cas plus compliqués, il faut donc recourir à des méthodes d’optimisation numérique, qui ne garantissent d’ailleurs pas la convergence vers un minimum absolu.</p>
+</div>
+<div id="autres-méthodes-destimation" class="section level3 hasAnchor" number="3.1.4">
+<h3><span class="header-section-number">3.1.4</span> Autres méthodes d’estimation<a href="inférence.html#autres-méthodes-destimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Il existe de nombreuses autres méthodes d’estimation, mais deux méritent d’être spécifiquement citées dans le cadre de cette formation :</p>
+<ol style="list-style-type: decimal">
+<li>l’approche des L-moments (<span class="citation">Hosking and Wallis (<a href="#ref-Hosking1997">1997</a>)</span>) est une variante de la méthode des moments, et est la méthode d’estimation par défaut utilisée dans l’<a href="https://hydro.eaufrance.fr/">HydroPortail</a>, car des travaux ont montré qu’il s’agissait d’une des méthodes le plus robustes (<span class="citation">Renard (<a href="#ref-Renard2016">2016b</a>)</span>).</li>
+<li>l’estimation Bayesienne (<span class="citation">Gelman et al. (<a href="#ref-Gelman2004">2004</a>)</span>) permet de prendre en compte une information a priori sur les paramètres à estimer. L’utilisation la plus courante de cette information est de contraindre le paramètre de forme <span class="math inline">\(\xi\)</span> des distributions à trois paramètres GEV et GPD. Ce paramètre est en effet difficile à estimer, surtout avec des échantillons de taille réduite, mais l’expérience montre que dans le cas des crues, il varie principalement entre -0.3 et 0.3. Cette contrainte peut être utilisée avec une distribution a priori, évitant ainsi une valeur estimée de <span class="math inline">\(\xi\)</span> fantaisiste sur de petits échantillons.</li>
+</ol>
+<p>Ces deux approches sont décrites plus en détail dans <a href="https://hal.inrae.fr/hal-02605315">ce rapport</a> (<span class="citation">Renard (<a href="#ref-Renard2016b">2016a</a>)</span>) et sont disponibles dans le package R <a href="https://github.com/benRenard/HydroPortailStats">HydroPortailStats</a> (ainsi que les méthodes des moments et du maximum de vraisemblance).</p>
 </div>
 </div>
 <div id="sec:QT" class="section level2 hasAnchor" number="3.2">
@@ -232,6 +272,21 @@
 <h3><span class="header-section-number">3.2.3</span> Contrôle et Validation<a href="inférence.html#contrôle-et-validation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 
 </div>
+</div>
+</div>
+<h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Gelman2004" class="csl-entry">
+Gelman, A., J. B. Carlin, H. S. Stern, and D. B. Rubin. 2004. <em>Bayesian Data Analysis</em>. Edited by Chapman &amp; Hall. 2nd ed. Texts in <span>Statistical</span> <span>Science</span>. Chapman &amp; Hall.
+</div>
+<div id="ref-Hosking1997" class="csl-entry">
+Hosking, J. R. M., and J. R. Wallis. 1997. <em>Regional <span>Frequency</span> <span>Analysis</span>: An Approach Based on <span>L</span>-<span>Moments</span></em>. Cambridge, UK: Cambridge University Press.
+</div>
+<div id="ref-Renard2016b" class="csl-entry">
+Renard, B. 2016a. <span>“Procédures Statistiques de La Banque <span>HYDRO</span> 3: Documentation Des Codes de Calcul.”</span> Edited by Irstea. Irstea.
+</div>
+<div id="ref-Renard2016" class="csl-entry">
+———. 2016b. <span>“Procédures Statistiques de La Banque <span>HYDRO</span> 3: <span>Evaluation</span> Et Vérification Des Codes de Calcul.”</span> Edited by Irstea. Lyon: Irstea.
 </div>
 </div>
             </section>

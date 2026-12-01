@@ -731,4 +731,107 @@ print(final)
 
 ## Estimateurs usuels {#annexe:estimateurs}
 
+Dans toute cette section, $\bar{x}$ désigne la moyenne empirique des observations $(x_1,\ldots,x_n)$, $s_x$ l’écart-type empirique et $a_x$ le coefficient d’asymétrie empirique.
+
+### Distribution de Bernouilli $Be(p)$ 
+
+Exemple: Dépassement de seuil
+
+**Moments**: $\hat{p}=\bar{x}$
+
+**Max. de vraisemblance**: idem
+
+### Distribution binomiale $Bin(n,p)$ 
+
+Exemple: Nombre de dépassements de seuil parmi $n$ sites
+
+$n$ supposé connu (nombre d’expériences).
+
+**Moments**: $\hat{p}=\bar{x}/n$
+
+**Max. de vraisemblance**: idem
+
+### Distribution de Poisson $\mathcal{P}(\tau)$
+
+Example: Nombre annuel d’évènements de crue
+
+**Moments**: $\hat{\tau}=\bar{x}$
+
+**Max. de vraisemblance**: idem
+
+### Distribution Uniforme $U(a,b)$
+
+**Moments**: 
+$\hat{a}=\bar{x}-\sqrt{3}s_x$ ; $\hat{b}=\bar{x}+\sqrt{3}s_x$
+
+**Max. de vraisemblance**: 
+$\hat{a}=\min(x_1,\ldots,x_n)$ ;
+$\hat{b}=\max(x_1,\ldots,x_n)$
+
+### Distribution Normale $\mathcal{N}(\mu,\sigma)$
+
+Exemple: Moyenne annuelle
+
+**Moments**: 
+$\hat{\mu}=\bar{x}$ ;
+$\hat{\sigma}=s_x$
+
+**Max. de vraisemblance**: idem
+
+### Distribution log-normale $\mathcal{LN}(\mu,\sigma)$
+
+Exemple: Minimum annuel des débits mensuels (QMNA)
+
+**Moments**: 
+$\hat{\mu}=\log(\bar{x})-\frac{1}{2}\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)$ ;
+$\hat{\sigma}=\sqrt{\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)}$
+
+**Max. de vraisemblance**: $\hat{\mu}=\overline{\log(x)}$ ; $\hat{\sigma}=s_{\log(x)}$
+
+### Distribution exponentielle $Exp(x_0,\lambda)$  
+Exemple: débit de crue SUPSEUIL
+
+$x_0$ supposé connu (valeur du seuil).
+
+**Moments**: $\hat{\lambda}=\bar{x}-x_0$
+
+**Max. de vraisemblance**: idem
+
+### Distribution de Gumbel $Gu(\mu,\lambda)$ 
+
+Exemple: débit de crue MAXAN
+
+**Moments**: 
+$\hat{\lambda}=\frac{\sqrt{6}}{\pi}s_x$ ; 
+$\hat{\mu}=\bar{x}-\gamma \hat{\lambda} \text{, où } \gamma \approx 0.5772$
+
+**Max. de vraisemblance**: pas d'expression analytique, optimisation numérique requise.
+
+### Distribution de Pareto généralisée $GPD(x_0,\lambda,\xi)$ 
+
+Exemple: débit de crue SUPSEUIL
+
+$x_0$ supposé connu (valeur du seuil).
+
+**Moments**:
+$\hat{\lambda}=\frac{1}{2}(\bar{x}-x_0) \left( \frac{(\bar{x}-x_0)^2}{s_x^2}+1\right)$ ; 
+$\hat{\xi}=\frac{1}{2} \left( \frac{(\bar{x}-x_0)^2}{s_x^2} - 1\right)$
+
+**Max. de vraisemblance**: pas d'expression analytique, optimisation numérique requise.
+
+### Distribution généralisée des valeurs extrêmes $GEV(\mu,\lambda,\xi)$ 
+
+Exemple: débit de crue MAXAN
+
+**Moments**: 
+
+$\hat{\xi}$ solution de (à résoudre numériquement) : 
+$-\frac{\hat{\xi}}{|\hat{\xi}|}\frac{\Gamma(3\hat{\xi}+1)-3\Gamma(\hat{\xi}+1)\Gamma(2\hat{\xi}+1)+2\Gamma^3(\hat{\xi}+1)}{\left(\Gamma(2\hat{\xi}+1)-\Gamma^2(\hat{\xi}+1)\right)^{3/2}}=a_x$
+
+$\hat{\lambda}=\frac{|\hat{\xi}|s_x}{ \left(\Gamma(2\hat{\xi}+1)-\Gamma^2(\hat{\xi}+1)\right)^{1/2}}$
+
+$\hat{\mu}=\bar{x}-\frac{\hat{\lambda}}{\hat{\xi}} \left( 1-\Gamma(\hat{\xi}+1) \right)$
+
+**Max. de vraisemblance**: pas d'expression analytique, optimisation numérique requise.
+
 ## Tests statistiques {#annexe:tests}
