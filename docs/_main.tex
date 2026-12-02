@@ -97,7 +97,7 @@
 
 \title{Probabilités et Statistiques appliquées à l'Hydrologie}
 \author{Benjamin Renard}
-\date{2026-12-01}
+\date{2026-12-02}
 
 \begin{document}
 \maketitle
@@ -1055,13 +1055,25 @@ L'utilisation du couple loi de Poisson + loi GPD pour la modélisation des dépa
 
 Le chapitre 1 présentait ``le monde de données'' tandis que le chapitre 2 présentait ``le monde des probabilités''. Ce troisième chapitre fait le lien entre ces deux mondes en s'intéressant à l'\textbf{inférence statistique}, c'est à dire à l'utilisation des données observées pour apprendre les propriétés probabilistes des variables aléatoires ayant généré ces données.
 
-En pratique, cet apprentissage se fait via l'estimation des paramètres des distributions présentées au chapitre précédent. La théorie de l'estimation est un domaine important et vaste des Statistiques. Nous n'en aborderons que quelques aspects, en expliquant comment mesurer la qualité d'un estimateur et en présentant quelques méthodes d'estimation très utilisées en pratique (section \ref{sec:estimation}). Nous décrirons ensuite comment ces méthodes s'appliquent à l'estimation de débits caractéristiques \ref{sec:QT}).
+En pratique, cet apprentissage se fait via l'\textbf{estimation des paramètres} des distributions présentées au chapitre précédent. La théorie de l'estimation est un domaine important et vaste des Statistiques. Nous n'en aborderons que quelques aspects, en expliquant comment mesurer la qualité d'un estimateur et en présentant quelques méthodes d'estimation très utilisées en pratique (section \ref{sec:estimation}). Nous décrirons ensuite comment ces méthodes s'appliquent à l'estimation de débits caractéristiques \ref{sec:QT}).
 
 \section{Estimation de paramètres}\label{sec:estimation}
 
 \subsection{Principes de l'estimation}\label{principes-de-lestimation}
 
-Soit \((x_1,\ldots,x_n)\) un échantillon d'observations iid réalisations de variables aléatoires \((X_1,\ldots,X_n)\). Il est fréquent d'avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex.~: la crue maximale annuelle suit une loi GEV). On peut donc supposer que l'échantillon est issu d'une certaine loi, de densité \(f\) paramétrée par un certain nombre de paramètres, notés sous forme vectorielle \(\boldsymbol{\theta}\). Cette densité est notée \(f(x;\boldsymbol{\theta})\). Par exemple, pour une loi normale, \(\boldsymbol{\theta}=(\mu,\sigma)\). La question est donc à présent d'\textbf{estimer} la valeur des paramètres à partir des données observées. Pour cela, on utilise des statistiques particulières \(T_n=g(X_1,\ldots,X_n)\), appelées estimateurs. Un ``bon'' estimateur doit satisfaire à un certain nombre de critères, parmi lequels on peut citer~:
+Soit \((x_1,\ldots,x_n)\) un échantillon d'observations iid réalisations de variables aléatoires \((X_1,\ldots,X_n)\). Il est fréquent d'avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex.~: la crue maximale annuelle suit une loi GEV). On peut donc supposer que l'échantillon est issu d'une certaine loi, de densité \(f\) paramétrée par un certain nombre de paramètres, notés sous forme vectorielle \(\boldsymbol{\theta}\). Cette densité est notée \(f(x;\boldsymbol{\theta})\). Par exemple, pour une loi normale, \(\boldsymbol{\theta}=(\mu,\sigma)\). La question est donc à présent d'estimer la valeur des paramètres à partir des données observées. Pour cela, on utilise un \textbf{estimateur}, qui est une fonction des variables aléatoires ayant génére les données, \(T_n=g(X_1,\ldots,X_n)\). Par exemple, pour estimer le paramètre \(\mu\) de la loi normale, on utilisera classiquement \(T_n=\frac{1}{n}\sum_{i=1}^n X_i\). L'estimateur \(T_n\) étant une fonction de variables aléatoires, il est lui-même une variable aléatoire. On peut donc lui associer deux éléments essentiels:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  sa réalisation sur les données observées, \(t_n=\frac{1}{n}\sum_{i=1}^n x_i\), qui donne la \textbf{valeur estimée} du paramètre. Comme au chapitre précédent, on voit apparaître la distinction subtile mais importante entre l'estimateur \(T_n\), qui est une variable aléatoire, et la valeur estimée \(t_n\), qui est la réalisation de cette variable aléatoire sur les données observées.
+  Cette valeur est en général notée en ajoutant un chapeau sur le paramètre à estimer, ici \(\hat{\mu}=\frac{1}{n}\sum_{i=1}^n x_i\).
+\item
+  sa distribution, qui est appelée \textbf{distribution d'échantillonnage}, et qui permet de quantifier l'\textbf{incertitude d'échantillonnage} affectant la valeur estimée : ceci sera détaillé dans le prochain chapitre.
+\end{enumerate}
+
+La définition d'un estimateur comme une fonction des variables aléatoires \(g(X_1,\ldots,X_n)\) est trop vague pour être utile en pratique. Il faut donc aller-au delà et disposer de méthodes permettant de choisir de ``bonnes'' fonctions \(g()\) qui conduisent à de ``bons'' estimateurs. Un ``bon'' estimateur doit satisfaire à un certain nombre de critères, parmi lequels on peut citer~:
 
 \begin{itemize}
 \tightlist
@@ -1073,13 +1085,197 @@ Soit \((x_1,\ldots,x_n)\) un échantillon d'observations iid réalisations de va
   La \textbf{précision}~: \(E\left((T_n-\alpha)^2\right)\), l'erreur quadratique moyenne, est minimale.
 \end{itemize}
 
-La difficulté de la théorie de l'estimation tient au fait qu'il n'est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n'y a donc pas, en général, d'unique ``meilleur'' estimateur. Les Statistiques proposent donc plusieurs méthodes d'estimation génériques, qui conduisent à des formules potentiellement différentes pour estimer les paramètres d'une même distribution. Les plus classiques sont l'estimation par la méthodes des moments et du maximum de vraisemblance, qui seront détaillées dans les deux prochaines sections. La lecture de ces deux sections n'est pas indispensable pour comprendre la suite de cette formation : la personne ne souhaitant pas rentrer dans le détail de ces techniques pourra se contenter d'en utiliser le résultat, qui prend la forme d'un formulaire des estimateurs usuels et qui est fourni en Annexe \ref{annexe:estimateurs}.
+La difficulté de la théorie de l'estimation tient au fait qu'il n'est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n'y a donc pas, en général, d'unique ``meilleur'' estimateur. Les Statistiques proposent donc plusieurs méthodes d'estimation génériques, qui conduisent à des formules potentiellement différentes pour estimer les paramètres d'une même distribution. Les plus classiques sont l'estimation par la méthodes des moments et du maximum de vraisemblance, qui seront détaillées dans les deux prochaines sections. La lecture de ces deux sections n'est pas indispensable pour comprendre la suite de cette formation : la personne ne souhaitant pas rentrer dans le détail de ces techniques pourra se contenter d'en utiliser le résultat, qui prend la forme d'un formulaire des estimateurs usuels fourni en Annexe \ref{annexe:estimateurs}, et directement passer à la section \ref{sec:QT}.
 
 \subsection{Estimation par la méthode des moments}\label{estimation-par-la-muxe9thode-des-moments}
 
+L'idée de cette méthode est la suivante~: si les paramètres sont bien estimés, alors il devrait y avoir adéquation entre les caractéristiques observées (ou empiriques) et les caractéristiques théoriques de la variable aléatoire \(X\) ayant généré les données. Cette adéquation peut être recherchée en termes de moments, en général le premier moment non centré (c'est à dire la moyenne empirique \(\bar{x}\)) et le second moment centré (c'est à dire la variance empirique \(s^2_x\)), plus éventuellement des moments centrés d'ordre supérieur \(m^\prime_k\) pour les distributions possédant plus de deux paramètres (GEV par exemple).
+
+Plus précisément, si le vecteur de paramètres à estimer possède \(p\) composantes \(\boldsymbol{\theta}=(\theta_1,\ldots,\theta_p)\), alors leurs valeurs estimées seront solutions du système~à \(p\) équations et \(p\) inconnues :
+
+\begin{align} 
+\begin{cases}
+E_{\hat{\boldsymbol{\theta}}}(X)&=\bar{x}\\
+Var_{\hat{\boldsymbol{\theta}}}(X)&=s^2_x\\
+&...\\
+E_{\hat{\boldsymbol{\theta}}}\left( (X-E_{\hat{\boldsymbol{\theta}}}(X))^p\right)&=m^\prime_p
+\end{cases}
+\label{eq:Emom}
+\end{align}
+
+Les notations \(E_{\hat{\boldsymbol{\theta}}}\) et \(Var_{\hat{\boldsymbol{\theta}}}\) ont pour but de bien montrer que les moments théoriques sont des fonctions des paramètres à estimer, et que ces derniers apparaissent donc à gauche des équations ci-dessus.
+
+\subsubsection{Exemple 1 : estimation des paramètres d'une loi normale}\label{exemple-1-estimation-des-paramuxe8tres-dune-loi-normale}
+
+Soit \((x_1,\ldots,x_n)\) un échantillon \emph{iid} réalisation d'une variable aléatoire \(X\) suivant une loi normale \(\mathcal{N}(\mu,\sigma)\). L'espérance de \(X\) vaut \(\mu\) et sa variance \(\sigma^2\). Le système d'équation des moments (équation \eqref{eq:Emom}) s'écrit donc~dans ce cas :
+
+\begin{align} 
+\begin{cases}
+\hat{\mu}&=\bar{x}\\
+\hat{\sigma}^2&=s^2_x
+\end{cases}
+\label{eq:EmomN}
+\end{align}
+
+ce qui conduit tout simplement à utiliser la moyenne et à l'écart-type empiriques pour estimer les paramètres \(\hat{\mu}=\bar{x}\) et \(\hat{\sigma}=s_x\).
+
+\subsubsection{Exemple 2 : estimation des paramètres d'une loi log-normale}\label{exemple-2-estimation-des-paramuxe8tres-dune-loi-log-normale}
+
+Soit \((x_1,\ldots,x_n)\) un échantillon \emph{iid} réalisation d'une variable aléatoire \(X\) suivant une loi log-normale \(\mathcal{LN}(\mu,\sigma)\). Par rapport à la loi normale, le lien entre paramètres et espérance/variance de \(X\) est un peu plus compliqué: l'espérance vaut \(\exp(\mu+\sigma^2/2)\) et la variance \([\exp(\sigma^2)-1]\exp(2\mu+\sigma^2)\) (voir section \ref{sec:logN}). Le système d'équation des moments s'écrit donc~dans ce cas :
+
+\begin{align} 
+\begin{cases}
+\exp(\hat{\mu}+\hat{\sigma}^2/2)&=\bar{x}\\
+[\exp(\hat{\sigma}^2)-1]\exp(2\hat{\mu}+\hat{\sigma}^2)&=s^2_x
+\end{cases}
+\label{eq:EmomLN}
+\end{align}
+
+La résolution de ce système est un peu plus complexe que dans le cas de la loi normale. Grâce à la première ligne, on peut écrire \(\hat{\mu}=\log(\bar{x})-\hat{\sigma}^2/2\). En injectant cette expression dans la seconde ligne, on obtient après quelques manipulations :
+
+\begin{align} 
+\begin{cases}
+\hat{\sigma}&=\sqrt{\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)}\\
+\hat{\mu}&=\log(\bar{x})-\frac{1}{2}\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)\\
+\end{cases}
+\label{eq:EmomLN2}
+\end{align}
+
+L'estimation des paramètres de la loi log-normale par la méthode des moments conduit dont à des formules plus compliquées que dans le cas de la loi normale, mais ces formules restent de simples fonctions faisant intervenir la moyenne et l'écart-type empiriques.
+
+\subsubsection{Exemple 3 : estimation des paramètres d'une loi uniforme}\label{exemple-3-estimation-des-paramuxe8tres-dune-loi-uniforme}
+
+Soit \((x_1,\ldots,x_n)\) un échantillon \emph{iid} réalisation d'une variable aléatoire \(X\) suivant une loi uniforme \(U(a,b)\) (voir description en section \ref{annex:U}). L'espérance de \(X\) vaut \(\frac{a+b}{2}\) et la variance \(\frac{(b-a)^2}{12}\), ce qui conduit au système d'équation des moments suivant :
+
+\begin{align} 
+\begin{cases}
+\frac{\hat{a}+\hat{b}}{2}&=\bar{x}\\
+\frac{(\hat{b}-\hat{a})^2}{12}&=s^2_x
+\end{cases}
+\label{eq:EmomU}
+\end{align}
+
+Après quelques manipulations, on arrive aux valeurs estimées suivantes :
+
+\begin{align} 
+\begin{cases}
+\hat{a}&=\bar{x}-\sqrt{3}s_x\\
+\hat{b}&=\bar{x}+\sqrt{3}s_x\\
+\end{cases}
+\label{eq:EmomU2}
+\end{align}
+
+Cet estimateur est néanmoins problématique car il peut conduire à des valeurs estimées qui sont ``impossibles''. Par exemple, si les valeurs \((0,1,2,0,10)\) ont été observées, la moyenne empirique vaut \(\bar{x} \approx 2.6\), l'écart-type empirique vaut \(s_x \approx 4.2\), et ont obtient donc \(\hat{a} \approx -4.7\) et \(\hat{b} \approx 9.9\). Or, la valeur estimée \(\hat{b}\)~est impossible : si la borne supérieure de la loi uniforme était effectivement égale à 9.9, on n'aurait jamais pu observer une valeur égale à 10 ! L'utilisation d'une autre méthode d'estimation permet d'éviter ce problème, notamment celle du maximum de vraisemblance qui fait l'objet de la prochaine section.
+
 \subsection{Estimation par la méthode du maximum de vraisemblance}\label{estimation-par-la-muxe9thode-du-maximum-de-vraisemblance}
 
-En général, l'estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d'en déterminer les propriétés asymptotiques (loi, variance). En contrepartie, les calculs détaillés ci-dessus sont souvent inextricables à la main dans des cas plus compliqués, il faut donc recourir à des méthodes d'optimisation numérique, qui ne garantissent d'ailleurs pas la convergence vers un minimum absolu.
+Cette méthode consiste, étant donné un échantillon \emph{iid} \((x_1,\ldots,x_n)\), à choisir comme estimateur des paramètres \(\boldsymbol{\theta}=(\theta_1,\ldots,\theta_p)\) les valeurs qui rendent l'échantillon le plus ``vraisemblable'' possible. Pour mesurer le caractère ``vraisemblable'' de l'échantillon étant donné les paramètres de la distribution parente, qui a pour densité \(f(x;\boldsymbol{\theta})\), on définit la vraisemblance de l'échantillon comme suit :
+
+\begin{equation} 
+L(x_1,\ldots,x_n;\boldsymbol{\theta})=\prod_{i=1}^n f(x_i;\boldsymbol{\theta})
+\label{eq:lkh}
+\end{equation}
+
+La vraisemblance d'un échantillon \emph{iid} est donc simplement le produit des densités de probabilités calculées en chaque observation. C'est, de façon légèrement abusive, la probabilité d'avoir observé ce qu'on a observé (en fait, la \emph{densité} de probabilité). Les valeurs \((x_1,\ldots,x_n)\) ayant été observées et étant donc connues, la vraisemblance peut être vue comme une fonction des paramètres \(\boldsymbol{\theta}\) que l'on cherche à estimer. Il faut donc trouver les valeurs \(\hat{\boldsymbol{\theta}}\) qui maximisent cette vraisemblance:
+
+\begin{equation} 
+\hat{\boldsymbol{\theta}}=\arg \max_{\boldsymbol{\theta}}  L(x_1,\ldots,x_n;\boldsymbol{\theta})
+\label{eq:mv}
+\end{equation}
+
+Dans la pratique, on aura souvent intérêt à maximiser la log-vraisemblance :
+
+\begin{equation} 
+LL(x_1,\ldots,x_n;\boldsymbol{\theta})=\sum_{i=1}^n \log \left( f(x_i;\boldsymbol{\theta}) \right)
+\label{eq:llkh}
+\end{equation}
+
+Pour ce faire, il faut résoudre \(p\) équations aux dérivées partielles~:
+
+\begin{equation} 
+\frac{\partial LL}{\partial \theta_i}=0 \text{ } \forall i=1,\ldots,p
+\label{eq:edp}
+\end{equation}
+
+En général, l'estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d'en déterminer les propriétés asymptotiques (distribution, variance). En contrepartie, les calculs expliqués ci-dessus sont parfois inextricables à la main et ne conduisent donc pas à des formules explicites: il faut donc recourir à des méthodes d'optimisation numérique.
+
+\subsubsection{Exemple 1 : estimation des paramètres d'une loi normale}\label{exemple-1-estimation-des-paramuxe8tres-dune-loi-normale-1}
+
+Soit \((x_1,\ldots,x_n)\) un échantillon \emph{iid} réalisation d'une variable aléatoire \(X\) suivant une loi normale \(\mathcal{N}(\mu,\sigma)\). La log-vraisemblance s'écrit dans ce cas :
+
+\begin{align} 
+&LL(x_1,\ldots,x_n;\boldsymbol{\theta})=\sum_{i=1}^n \log \left( \frac{1}{\sqrt{2\pi}\sigma}\exp \left( -\frac{(x_i-\mu)^2}{2\sigma^2}\right) \right)\\
+&=-n\log(\sqrt{2\pi})-n\log(\sigma)-\sum_{i=1}^n\frac{(x_i-\mu)^2}{2\sigma^2}
+\label{eq:EmvN}
+\end{align}
+
+Pour maximiser cette vraisemblance par rapport à \(\mu\), on cherche à résoudre l'équation suivante :
+
+\begin{align} 
+&\frac{\partial LL}{\partial \mu}=0 \iff -0-0-\sum_{i=1}^n -2 \frac{x_i-\mu}{2\sigma^2}=0 \\
+\iff & \frac{1}{\sigma^2} \sum_{i=1}^n (x_i-\mu)=0 \iff  \sum_{i=1}^n (x_i-\mu)=0 \\
+\iff &\sum_{i=1}^n x_i-n\mu=0 \iff \mu=\frac{1}{n}\sum_{i=1}^n x_i = \bar{x}\\
+\label{eq:edpN}
+\end{align}
+
+On retrouve donc l'estimateur naturel ``moyenne empirique''. L'estimateur du maximum de vraisemblance coïncide donc dans ce cas avec l'estimateur des moments.
+
+On peut procéder de façon similaire pour l'estimateur de \(\sigma\) :
+
+\begin{align} 
+&\frac{\partial LL}{\partial \sigma}=0 \iff -0 - \frac{n}{\sigma}-\sum_{i=1}^n \frac{(x_i-\bar{x})^2}{2} \times \frac{-2}{\sigma^3}=0 \\
+\iff & \frac{\sum_{i=1}^n (x_i-\bar{x})^2}{\sigma^3}=\frac{n}{\sigma} \iff  \sigma^2=\frac{\sum_{i=1}^n (x_i-\bar{x})^2}{n} \\
+\iff &\sigma=\sqrt{\frac{\sum_{i=1}^n (x_i-\bar{x})^2}{n} }
+\label{eq:edpN2}
+\end{align}
+
+On retrouve également l'estimateur naturel ``écart-type empirique'', ce qui coïncide encore une fois avec l'estimateur des moments.
+
+\subsubsection{Exemple 2 : estimation des paramètres d'une loi log-normale}\label{exemple-2-estimation-des-paramuxe8tres-dune-loi-log-normale-1}
+
+Soit \((x_1,\ldots,x_n)\) un échantillon \emph{iid} réalisation d'une variable aléatoire \(X\) suivant une loi normale \(\mathcal{LN}(\mu,\sigma)\). La log-vraisemblance s'écrit dans ce cas :
+
+\begin{align} 
+&LL(x_1,\ldots,x_n;\boldsymbol{\theta})=\sum_{i=1}^n \log \left( \frac{1}{x_i\sqrt{2\pi}\sigma}\exp \left( -\frac{(\log(x_i)-\mu)^2}{2\sigma^2}\right) \right)\\
+&=-n\log(\sqrt{2\pi})-n\log(\sigma)-\sum_{i=1}^n\log(x_i)-\sum_{i=1}^n\frac{(\log(x_i)-\mu)^2}{2\sigma^2}
+\label{eq:EmvLN}
+\end{align}
+
+Pour maximiser cette vraisemblance par rapport à \(\mu\), on cherche à résoudre l'équation suivante, en suivant des étapes similaires à celles explicitées pour la loi normale :
+
+\begin{align} 
+&\frac{\partial LL}{\partial \mu}=0 \iff -0-0-0-\sum_{i=1}^n -2 \frac{\log(x_i)-\mu}{2\sigma^2}=0 \\
+\iff &\mu=\frac{1}{n}\sum_{i=1}^n \log(x_i) = \overline{\log(x)}\\
+\label{eq:edpLN}
+\end{align}
+
+L'estimateur du paramètre \(\mu\) est cette fois différent de ce que l'on obtenait par la méthode des moments. Son expression est assez intuitive puisqu'on estime \(\mu\) en calculant la moyenne empirique du logarithme des données, ce qui est cohérent avec la défnition d'une loi log-normale.
+
+On peut procéder de façon similaire pour l'estimateur de \(\sigma\), et on obtient:
+
+\begin{align} 
+&\frac{\partial LL}{\partial \sigma}=0 \iff -0- \frac{n}{\sigma}-\sum_{i=1}^n \frac{\left(\log(x_i)-\overline{\log(x)}\right)^2}{2} \times \frac{-2}{\sigma^3}=0 \\
+\iff & \frac{\sum_{i=1}^n \left(\log(x_i)-\overline{\log(x)}\right)^2}{\sigma^3}=\frac{n}{\sigma} \iff  \sigma^2=\frac{\sum_{i=1}^n \left(\log(x_i)-\overline{\log(x)}\right)^2}{n} \\
+\iff &\sigma=\sqrt{\frac{1}{n}\sum_{i=1}^n \left(\log(x_i)-\overline{\log(x)}\right)^2 }
+\label{eq:edpLN2}
+\end{align}
+
+Comme pour \(\mu\), l'estimateur du paramètre \(\sigma\) est différent de ce que l'on obtenait par la méthode des moments, et correspond à l'écart-type empirique du logarithme des données, ce qui est intuitif.
+
+\subsubsection{Exemple 3 : estimation des paramètres d'une loi uniforme}\label{exemple-3-estimation-des-paramuxe8tres-dune-loi-uniforme-1}
+
+Soit \((x_1,\ldots,x_n)\) un échantillon \emph{iid} réalisation d'une variable aléatoire \(X\) suivant une loi uniforme \(U(a,b)\). La log-vraisemblance s'écrit dans ce cas :
+
+\begin{equation} 
+LL(x_1,\ldots,x_n;\boldsymbol{\theta})=
+\sum_{i=1}^n \log \left( \frac{1}{b-a} \right)=
+n \log \left( \frac{1}{b-a} \right)
+\label{eq:EmvU}
+\end{equation}
+
+Maximiser la vraisemblance revient à minimiser \(b-a\), ce qui est obtenu avec \(a=\min(x_1,\ldots,x_n)\) et \(b=\max(x_1,\ldots,x_n)\). En effet, si l'on choisissait une quelconque valeur \(b<\max(x_1,\ldots,x_n)\), alors la vraisemblance serait nulle car il y aurait au moins une observation supérieure à la borne supérieure (et de même pour la borne inférieure).
+
+Par rapport à l'estimateur des moments, l'estimateur du maximum de vraisemblance possède l'avantage de ne pas conduire à des estimations incompatibles avec les observations. Malgré cela, il reste un estimateur de piètre qualité car il est biaisé: en effet, si l'on a observé un échantillon \((x_1,\ldots,x_n)\), alors on est sûr que la borne supérieure \(b\) de la loi uniforme est supérieure ou égale au maximum observé, et utiliser ce maximum comme estimateur conduit à une tendance à la sous-estimation de la vraie valeur de \(b\). Des estimateurs plus efficaces ont été proposés dans la littérature. Le problème d'estimer les bornes d'une distribution uniforme n'est en effet pas seulement didactique, et trouve sa source dans un problème bien réel: durant la seconde guerre mondiale, les forces alliées ont cherché à estimer le nombre de tanks \(N\) que possédaient les forces allemandes. Pour cela, les alliés ont utilisé les numéros de série observés sur des tanks capturés~: si l'on admet que les tanks sont capturés «~au hasard~», les numéros de séries suivent une distribution uniforme discrète entre 1 et \(N\), et estimer le nombre de tanks revient donc à estimer la borne supérieure de cette distribution (voir \href{https://en.wikipedia.org/wiki/German_tank_problem}{cet article wikipedia} pour plus de détails).
 
 \subsection{Autres méthodes d'estimation}\label{autres-muxe9thodes-destimation}
 
@@ -1248,7 +1444,7 @@ Var(X)&=\tau
 
 \FloatBarrier
 
-\subsection{Distribution uniforme}\label{distribution-uniforme}
+\subsection{Distribution uniforme}\label{annex:U}
 
 Utilisée pour une variable aléatoire réelle \(X\) bornée (inférieurement et supérieurement).
 

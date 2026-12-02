@@ -183,7 +183,7 @@ div.csl-indent {
 <li class="chapter" data-level="6.1.1" data-path="annexes.html"><a href="annexes.html#distribution-de-bernoulli"><i class="fa fa-check"></i><b>6.1.1</b> Distribution de Bernoulli</a></li>
 <li class="chapter" data-level="6.1.2" data-path="annexes.html"><a href="annexes.html#distribution-binomiale"><i class="fa fa-check"></i><b>6.1.2</b> Distribution binomiale</a></li>
 <li class="chapter" data-level="6.1.3" data-path="annexes.html"><a href="annexes.html#distribution-de-poisson"><i class="fa fa-check"></i><b>6.1.3</b> Distribution de Poisson</a></li>
-<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#distribution-uniforme"><i class="fa fa-check"></i><b>6.1.4</b> Distribution uniforme</a></li>
+<li class="chapter" data-level="6.1.4" data-path="annexes.html"><a href="annexes.html#annex:U"><i class="fa fa-check"></i><b>6.1.4</b> Distribution uniforme</a></li>
 <li class="chapter" data-level="6.1.5" data-path="annexes.html"><a href="annexes.html#distribution-normale"><i class="fa fa-check"></i><b>6.1.5</b> Distribution normale</a></li>
 <li class="chapter" data-level="6.1.6" data-path="annexes.html"><a href="annexes.html#distribution-log-normale"><i class="fa fa-check"></i><b>6.1.6</b> Distribution log-normale</a></li>
 <li class="chapter" data-level="6.1.7" data-path="annexes.html"><a href="annexes.html#distribution-exponentielle"><i class="fa fa-check"></i><b>6.1.7</b> Distribution exponentielle</a></li>
@@ -235,7 +235,8 @@ div.csl-indent {
 <h2><span class="header-section-number">3.1</span> Estimation de paramètres<a href="inférence.html#sec:estimation" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <div id="principes-de-lestimation" class="section level3 hasAnchor" number="3.1.1">
 <h3><span class="header-section-number">3.1.1</span> Principes de l’estimation<a href="inférence.html#principes-de-lestimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon d’observations iid réalisations de variables aléatoires <span class="math inline">\((X_1,\ldots,X_n)\)</span>. Il est fréquent d’avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex. : la crue maximale annuelle suit une loi GEV). On peut donc supposer que l’échantillon est issu d’une certaine loi, de densité <span class="math inline">\(f\)</span> paramétrée par un certain nombre de paramètres, notés sous forme vectorielle <span class="math inline">\(\boldsymbol{\theta}\)</span>. Cette densité est notée <span class="math inline">\(f(x;\boldsymbol{\theta})\)</span>. Par exemple, pour une loi normale, <span class="math inline">\(\boldsymbol{\theta}=(\mu,\sigma)\)</span>. La question est donc à présent d’estimer la valeur des paramètres à partir des données observées. Pour cela, on utilise un <strong>estimateur</strong>, qui est une fonction des variables aléatoires ayant génére les données, <span class="math inline">\(T_n=g(X_1,\ldots,X_n)\)</span>. Par exemple, pour estimer le paramètre <span class="math inline">\(\mu\)</span> de la loi normale, on utilisera classiquement <span class="math inline">\(T_n=\frac{1}{n}\sum_{i=1}^n X_i\)</span>. L’estimateur <span class="math inline">\(T_n\)</span> étant une fonction de variables aléatoires, il est lui-même une variable aléatoire. On peut donc lui associer deux éléments essentiels:</p>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon d’observations iid réalisations de variables aléatoires <span class="math inline">\((X_1,\ldots,X_n)\)</span>. Il est fréquent d’avoir une idée a priori sur la loi dont devrait être issu cet échantillon, par expérience ou en considérant un des théorèmes limites des sections précédentes (ex. : la crue maximale annuelle suit une loi GEV). On peut donc supposer que l’échantillon est issu d’une certaine loi, de densité <span class="math inline">\(f\)</span> paramétrée par un certain nombre de paramètres, notés sous forme vectorielle <span class="math inline">\(\boldsymbol{\theta}\)</span>. Cette densité est notée <span class="math inline">\(f(x;\boldsymbol{\theta})\)</span>. Par exemple, pour une loi normale, <span class="math inline">\(\boldsymbol{\theta}=(\mu,\sigma)\)</span>.</p>
+<p>La question est d’estimer la valeur des paramètres à partir des données observées. Pour cela, on utilise un <strong>estimateur</strong>, qui est une fonction des variables aléatoires ayant génére les données, <span class="math inline">\(T_n=g(X_1,\ldots,X_n)\)</span>. Par exemple, pour estimer le paramètre <span class="math inline">\(\mu\)</span> de la loi normale, on utilisera classiquement <span class="math inline">\(T_n=\frac{1}{n}\sum_{i=1}^n X_i\)</span>. L’estimateur <span class="math inline">\(T_n\)</span> étant une fonction de variables aléatoires, il est lui-même une variable aléatoire. On peut donc lui associer deux éléments essentiels:</p>
 <ol style="list-style-type: decimal">
 <li>sa réalisation sur les données observées, <span class="math inline">\(t_n=\frac{1}{n}\sum_{i=1}^n x_i\)</span>, qui donne la <strong>valeur estimée</strong> du paramètre. Comme au chapitre précédent, on voit apparaître la distinction subtile mais importante entre l’estimateur <span class="math inline">\(T_n\)</span>, qui est une variable aléatoire, et la valeur estimée <span class="math inline">\(t_n\)</span>, qui est la réalisation de cette variable aléatoire sur les données observées.
 Cette valeur est en général notée en ajoutant un chapeau sur le paramètre à estimer, ici <span class="math inline">\(\hat{\mu}=\frac{1}{n}\sum_{i=1}^n x_i\)</span>.</li>
@@ -247,24 +248,159 @@ Cette valeur est en général notée en ajoutant un chapeau sur le paramètre à
 <li>L’<strong>absence de biais</strong> : <span class="math inline">\(E(T_n)=\alpha\)</span> (intuitivement, en moyenne sur un nombre infinis d’échantillons, on retrouve la vraie valeur).</li>
 <li>La <strong>précision</strong> : <span class="math inline">\(E\left((T_n-\alpha)^2\right)\)</span>, l’erreur quadratique moyenne, est minimale.</li>
 </ul>
-<p>La difficulté de la théorie de l’estimation tient au fait qu’il n’est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n’y a donc pas, en général, d’unique “meilleur” estimateur. Les Statistiques proposent donc plusieurs méthodes d’estimation génériques, qui conduisent à des formules potentiellement différentes pour estimer les paramètres d’une même distribution. Les plus classiques sont l’estimation par la méthodes des moments et du maximum de vraisemblance, qui seront détaillées dans les deux prochaines sections. La lecture de ces deux sections n’est pas indispensable pour comprendre la suite de cette formation : la personne ne souhaitant pas rentrer dans le détail de ces techniques pourra se contenter d’en utiliser le résultat, qui prend la forme d’un formulaire des estimateurs usuels et qui est fourni en Annexe <a href="annexes.html#annexe:estimateurs">6.2</a>, et directement passer à la section <a href="inférence.html#sec:QT">3.2</a>.</p>
+<p>La difficulté de la théorie de l’estimation tient au fait qu’il n’est en général pas possible de trouver un estimateur qui satisfasse à ces trois critères simultanément. Il n’y a donc pas, en général, d’unique “meilleur” estimateur. Les Statistiques proposent donc plusieurs méthodes d’estimation génériques, qui conduisent à des formules potentiellement différentes pour estimer les paramètres d’une même distribution. Les plus classiques sont l’estimation par les méthodes des moments et du maximum de vraisemblance, qui seront détaillées dans les deux prochaines sections. La lecture de ces deux sections n’est pas indispensable pour comprendre la suite de cette formation : la personne ne souhaitant pas rentrer dans le détail de ces techniques pourra se contenter d’en utiliser le résultat, qui prend la forme d’un formulaire des estimateurs usuels fourni en Annexe <a href="annexes.html#annexe:estimateurs">6.2</a>, et directement passer à la section <a href="inférence.html#sec:QT">3.2</a>.</p>
 </div>
 <div id="estimation-par-la-méthode-des-moments" class="section level3 hasAnchor" number="3.1.2">
 <h3><span class="header-section-number">3.1.2</span> Estimation par la méthode des moments<a href="inférence.html#estimation-par-la-méthode-des-moments" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>L’idée de cette méthode est la suivante : si les paramètres sont bien estimés, alors il devrait y avoir adéquation entre les caractéristiques observées (ou empiriques) et les caractéristiques théoriques. Nous allons rechercher cette adéquation sur les moments, en général le premier moment non centré (c’est à dire la moyenne) et le second moment centré (c’est à dire la variance), plus éventuellement des moments d’ordre supérieur pour les distributions possédant plus de deux paramètres.</p>
-<p>Plus précisément, si le vecteur de paramètres possède <span class="math inline">\(p\)</span> composantes <span class="math inline">\(\boldsymbol{\theta}=(\theta_1,\ldots,\theta_p)\)</span>, alors leurs estimateurs seront solutions du système à <span class="math inline">\(p\)</span> équations et <span class="math inline">\(p\)</span> inconnues :</p>
-<p><span class="math display">\[\begin{align}
+<p>L’idée de cette méthode est la suivante : si les paramètres sont bien estimés, alors il devrait y avoir adéquation entre les caractéristiques observées (ou empiriques) et les caractéristiques théoriques de la variable aléatoire <span class="math inline">\(X\)</span> ayant généré les données. Cette adéquation peut être recherchée en termes de moments, en général le premier moment non centré (c’est à dire la moyenne empirique <span class="math inline">\(\bar{x}\)</span>) et le second moment centré (c’est à dire la variance empirique <span class="math inline">\(s^2_x\)</span>), plus éventuellement des moments centrés d’ordre supérieur <span class="math inline">\(m^\prime_k\)</span> pour les distributions possédant plus de deux paramètres (GEV par exemple).</p>
+<p>Plus précisément, si le vecteur de paramètres à estimer possède <span class="math inline">\(p\)</span> composantes <span class="math inline">\(\boldsymbol{\theta}=(\theta_1,\ldots,\theta_p)\)</span>, alors leurs valeurs estimées seront solutions du système à <span class="math inline">\(p\)</span> équations et <span class="math inline">\(p\)</span> inconnues :</p>
+<p><span class="math display" id="eq:Emom">\[\begin{align}
 \begin{cases}
-E_{\hat{\boldsymbol{\theta}}}(X)&amp;=m_1\\
-Var_{\hat{\boldsymbol{\theta}}}(X)&amp;=m^\prime_2\\
+E_{\hat{\boldsymbol{\theta}}}(X)&amp;=\bar{x}\\
+Var_{\hat{\boldsymbol{\theta}}}(X)&amp;=s^2_x\\
 &amp;...\\
 E_{\hat{\boldsymbol{\theta}}}\left( (X-E_{\hat{\boldsymbol{\theta}}}(X))^p\right)&amp;=m^\prime_p
 \end{cases}
+\tag{3.1}
 \end{align}\]</span></p>
+<p>Les notations <span class="math inline">\(E_{\hat{\boldsymbol{\theta}}}\)</span> et <span class="math inline">\(Var_{\hat{\boldsymbol{\theta}}}\)</span> ont pour but de bien montrer que les moments théoriques sont des fonctions des paramètres à estimer, et que ces derniers apparaissent donc à gauche des équations ci-dessus.</p>
+<div id="exemple-1-estimation-des-paramètres-dune-loi-normale" class="section level4 hasAnchor" number="3.1.2.1">
+<h4><span class="header-section-number">3.1.2.1</span> Exemple 1 : estimation des paramètres d’une loi normale<a href="inférence.html#exemple-1-estimation-des-paramètres-dune-loi-normale" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon <em>iid</em> réalisation d’une variable aléatoire <span class="math inline">\(X\)</span> suivant une loi normale <span class="math inline">\(\mathcal{N}(\mu,\sigma)\)</span>. L’espérance de <span class="math inline">\(X\)</span> vaut <span class="math inline">\(\mu\)</span> et sa variance <span class="math inline">\(\sigma^2\)</span>. Le système d’équation des moments (équation <a href="inférence.html#eq:Emom">(3.1)</a>) s’écrit donc dans ce cas :</p>
+<p><span class="math display" id="eq:EmomN">\[\begin{align}
+\begin{cases}
+\hat{\mu}&amp;=\bar{x}\\
+\hat{\sigma}^2&amp;=s^2_x
+\end{cases}
+\tag{3.2}
+\end{align}\]</span></p>
+<p>ce qui conduit tout simplement à utiliser la moyenne et à l’écart-type empiriques pour estimer les paramètres <span class="math inline">\(\hat{\mu}=\bar{x}\)</span> et <span class="math inline">\(\hat{\sigma}=s_x\)</span>.</p>
+</div>
+<div id="exemple-2-estimation-des-paramètres-dune-loi-log-normale" class="section level4 hasAnchor" number="3.1.2.2">
+<h4><span class="header-section-number">3.1.2.2</span> Exemple 2 : estimation des paramètres d’une loi log-normale<a href="inférence.html#exemple-2-estimation-des-paramètres-dune-loi-log-normale" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon <em>iid</em> réalisation d’une variable aléatoire <span class="math inline">\(X\)</span> suivant une loi log-normale <span class="math inline">\(\mathcal{LN}(\mu,\sigma)\)</span>. Par rapport à la loi normale, le lien entre paramètres et espérance/variance de <span class="math inline">\(X\)</span> est un peu plus compliqué: l’espérance vaut <span class="math inline">\(\exp(\mu+\sigma^2/2)\)</span> et la variance <span class="math inline">\([\exp(\sigma^2)-1]\exp(2\mu+\sigma^2)\)</span> (voir section <a href="probabilités.html#sec:logN">2.4</a>). Le système d’équation des moments s’écrit donc dans ce cas :</p>
+<p><span class="math display" id="eq:EmomLN">\[\begin{align}
+\begin{cases}
+\exp(\hat{\mu}+\hat{\sigma}^2/2)&amp;=\bar{x}\\
+[\exp(\hat{\sigma}^2)-1]\exp(2\hat{\mu}+\hat{\sigma}^2)&amp;=s^2_x
+\end{cases}
+\tag{3.3}
+\end{align}\]</span></p>
+<p>La résolution de ce système est un peu plus complexe que dans le cas de la loi normale. Grâce à la première ligne, on peut écrire <span class="math inline">\(\hat{\mu}=\log(\bar{x})-\hat{\sigma}^2/2\)</span>. En injectant cette expression dans la seconde ligne, on obtient après quelques manipulations :</p>
+<p><span class="math display" id="eq:EmomLN2">\[\begin{align}
+\begin{cases}
+\hat{\sigma}&amp;=\sqrt{\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)}\\
+\hat{\mu}&amp;=\log(\bar{x})-\frac{1}{2}\log\left(1+\frac{s_x^2}{\bar{x}^2}\right)\\
+\end{cases}
+\tag{3.4}
+\end{align}\]</span></p>
+<p>L’estimation des paramètres de la loi log-normale par la méthode des moments conduit donc à des formules plus compliquées que dans le cas de la loi normale, mais ces formules restent de simples fonctions faisant intervenir la moyenne et l’écart-type empiriques.</p>
+</div>
+<div id="exemple-3-estimation-des-paramètres-dune-loi-uniforme" class="section level4 hasAnchor" number="3.1.2.3">
+<h4><span class="header-section-number">3.1.2.3</span> Exemple 3 : estimation des paramètres d’une loi uniforme<a href="inférence.html#exemple-3-estimation-des-paramètres-dune-loi-uniforme" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon <em>iid</em> réalisation d’une variable aléatoire <span class="math inline">\(X\)</span> suivant une loi uniforme <span class="math inline">\(U(a,b)\)</span> (voir description en section <a href="annexes.html#annex:U">6.1.4</a>). L’espérance de <span class="math inline">\(X\)</span> vaut <span class="math inline">\(\frac{a+b}{2}\)</span> et la variance <span class="math inline">\(\frac{(b-a)^2}{12}\)</span>, ce qui conduit au système d’équation des moments suivant :</p>
+<p><span class="math display" id="eq:EmomU">\[\begin{align}
+\begin{cases}
+\frac{\hat{a}+\hat{b}}{2}&amp;=\bar{x}\\
+\frac{(\hat{b}-\hat{a})^2}{12}&amp;=s^2_x
+\end{cases}
+\tag{3.5}
+\end{align}\]</span></p>
+<p>Après quelques manipulations, on arrive aux valeurs estimées suivantes :</p>
+<p><span class="math display" id="eq:EmomU2">\[\begin{align}
+\begin{cases}
+\hat{a}&amp;=\bar{x}-\sqrt{3}s_x\\
+\hat{b}&amp;=\bar{x}+\sqrt{3}s_x\\
+\end{cases}
+\tag{3.6}
+\end{align}\]</span></p>
+<p>Cet estimateur est néanmoins problématique car il peut conduire à des valeurs estimées qui sont “impossibles”. Par exemple, si les valeurs <span class="math inline">\((0,1,2,0,10)\)</span> ont été observées, la moyenne empirique vaut <span class="math inline">\(\bar{x} \approx 2.6\)</span>, l’écart-type empirique vaut <span class="math inline">\(s_x \approx 4.2\)</span>, et ont obtient donc <span class="math inline">\(\hat{a} \approx -4.7\)</span> et <span class="math inline">\(\hat{b} \approx 9.9\)</span>. Or, la valeur estimée <span class="math inline">\(\hat{b}\)</span> est impossible : si la borne supérieure de la loi uniforme était effectivement égale à 9.9, on n’aurait jamais pu observer une valeur égale à 10 ! L’utilisation d’une autre méthode d’estimation permet d’éviter ce problème, notamment celle du maximum de vraisemblance qui fait l’objet de la prochaine section.</p>
+</div>
 </div>
 <div id="estimation-par-la-méthode-du-maximum-de-vraisemblance" class="section level3 hasAnchor" number="3.1.3">
 <h3><span class="header-section-number">3.1.3</span> Estimation par la méthode du maximum de vraisemblance<a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>En général, l’estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d’en déterminer les propriétés asymptotiques (loi, variance). En contrepartie, les calculs détaillés ci-dessus sont souvent inextricables à la main dans des cas plus compliqués, il faut donc recourir à des méthodes d’optimisation numérique, qui ne garantissent d’ailleurs pas la convergence vers un minimum absolu.</p>
+<p>Cette méthode consiste, étant donné un échantillon <em>iid</em> <span class="math inline">\((x_1,\ldots,x_n)\)</span>, à choisir comme estimateur des paramètres <span class="math inline">\(\boldsymbol{\theta}=(\theta_1,\ldots,\theta_p)\)</span> les valeurs qui rendent l’échantillon le plus “vraisemblable” possible. Pour mesurer le caractère “vraisemblable” de l’échantillon étant donné les paramètres de la distribution parente, qui a pour densité <span class="math inline">\(f(x;\boldsymbol{\theta})\)</span>, on définit la vraisemblance de l’échantillon comme suit :</p>
+<p><span class="math display" id="eq:lkh">\[\begin{equation}
+L(x_1,\ldots,x_n;\boldsymbol{\theta})=\prod_{i=1}^n f(x_i;\boldsymbol{\theta})
+\tag{3.7}
+\end{equation}\]</span></p>
+<p>La vraisemblance d’un échantillon <em>iid</em> est donc simplement le produit des densités de probabilités calculées en chaque observation. C’est, de façon légèrement abusive, la probabilité d’avoir observé ce qu’on a observé (en fait, la <em>densité</em> de probabilité). Les valeurs <span class="math inline">\((x_1,\ldots,x_n)\)</span> ayant été observées et étant donc connues, la vraisemblance peut être vue comme une fonction des paramètres <span class="math inline">\(\boldsymbol{\theta}\)</span> que l’on cherche à estimer. Il faut donc trouver les valeurs <span class="math inline">\(\hat{\boldsymbol{\theta}}\)</span> qui maximisent cette vraisemblance:</p>
+<p><span class="math display" id="eq:mv">\[\begin{equation}
+\hat{\boldsymbol{\theta}}=\arg \max_{\boldsymbol{\theta}}  L(x_1,\ldots,x_n;\boldsymbol{\theta})
+\tag{3.8}
+\end{equation}\]</span></p>
+<p>Dans la pratique, on aura souvent intérêt à maximiser la log-vraisemblance :</p>
+<p><span class="math display" id="eq:llkh">\[\begin{equation}
+LL(x_1,\ldots,x_n;\boldsymbol{\theta})=\sum_{i=1}^n \log \left( f(x_i;\boldsymbol{\theta}) \right)
+\tag{3.9}
+\end{equation}\]</span></p>
+<p>Pour ce faire, on peut souvent résoudre <span class="math inline">\(p\)</span> équations aux dérivées partielles :</p>
+<p><span class="math display" id="eq:edp">\[\begin{equation}
+\frac{\partial LL}{\partial \theta_i}=0 \text{ } \forall i=1,\ldots,p
+\tag{3.10}
+\end{equation}\]</span></p>
+<p>En général, l’estimateur du maximum de vraisemblance est utilisé pour les grands échantillons, car la théorie permet d’en déterminer les propriétés asymptotiques (distribution, variance). En contrepartie, les calculs expliqués ci-dessus sont parfois inextricables à la main et ne conduisent donc pas à des formules explicites: il faut recourir à des méthodes d’optimisation numérique dans ce cas.</p>
+<div id="exemple-1-estimation-des-paramètres-dune-loi-normale-1" class="section level4 hasAnchor" number="3.1.3.1">
+<h4><span class="header-section-number">3.1.3.1</span> Exemple 1 : estimation des paramètres d’une loi normale<a href="inférence.html#exemple-1-estimation-des-paramètres-dune-loi-normale-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon <em>iid</em> réalisation d’une variable aléatoire <span class="math inline">\(X\)</span> suivant une loi normale <span class="math inline">\(\mathcal{N}(\mu,\sigma)\)</span>. La log-vraisemblance s’écrit dans ce cas :</p>
+<p><span class="math display" id="eq:EmvN">\[\begin{align}
+&amp;LL(x_1,\ldots,x_n;\boldsymbol{\theta})=\sum_{i=1}^n \log \left( \frac{1}{\sqrt{2\pi}\sigma}\exp \left( -\frac{(x_i-\mu)^2}{2\sigma^2}\right) \right)\\
+&amp;=-n\log(\sqrt{2\pi})-n\log(\sigma)-\sum_{i=1}^n\frac{(x_i-\mu)^2}{2\sigma^2}
+\tag{3.11}
+\end{align}\]</span></p>
+<p>Pour maximiser cette vraisemblance par rapport à <span class="math inline">\(\mu\)</span>, on cherche à résoudre l’équation suivante :</p>
+<p><span class="math display" id="eq:edpN">\[\begin{align}
+&amp;\frac{\partial LL}{\partial \mu}=0 \iff -0-0-\sum_{i=1}^n -2 \frac{x_i-\mu}{2\sigma^2}=0 \\
+\iff &amp; \frac{1}{\sigma^2} \sum_{i=1}^n (x_i-\mu)=0 \iff  \sum_{i=1}^n (x_i-\mu)=0 \\
+\iff &amp;\sum_{i=1}^n x_i-n\mu=0 \iff \mu=\frac{1}{n}\sum_{i=1}^n x_i = \bar{x}\\
+\tag{3.12}
+\end{align}\]</span></p>
+<p>On retrouve l’estimateur naturel “moyenne empirique”. L’estimateur du maximum de vraisemblance coïncide donc dans ce cas avec l’estimateur des moments.</p>
+<p>On peut procéder de façon similaire pour l’estimateur de <span class="math inline">\(\sigma\)</span> :</p>
+<p><span class="math display" id="eq:edpN2">\[\begin{align}
+&amp;\frac{\partial LL}{\partial \sigma}=0 \iff -0 - \frac{n}{\sigma}-\sum_{i=1}^n \frac{(x_i-\bar{x})^2}{2} \times \frac{-2}{\sigma^3}=0 \\
+\iff &amp; \frac{\sum_{i=1}^n (x_i-\bar{x})^2}{\sigma^3}=\frac{n}{\sigma} \iff  \sigma^2=\frac{\sum_{i=1}^n (x_i-\bar{x})^2}{n} \\
+\iff &amp;\sigma=\sqrt{\frac{\sum_{i=1}^n (x_i-\bar{x})^2}{n} }
+\tag{3.13}
+\end{align}\]</span></p>
+<p>On retrouve également l’estimateur naturel “écart-type empirique”, ce qui coïncide encore une fois avec l’estimateur des moments.</p>
+</div>
+<div id="exemple-2-estimation-des-paramètres-dune-loi-log-normale-1" class="section level4 hasAnchor" number="3.1.3.2">
+<h4><span class="header-section-number">3.1.3.2</span> Exemple 2 : estimation des paramètres d’une loi log-normale<a href="inférence.html#exemple-2-estimation-des-paramètres-dune-loi-log-normale-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon <em>iid</em> réalisation d’une variable aléatoire <span class="math inline">\(X\)</span> suivant une loi normale <span class="math inline">\(\mathcal{LN}(\mu,\sigma)\)</span>. La log-vraisemblance s’écrit dans ce cas :</p>
+<p><span class="math display" id="eq:EmvLN">\[\begin{align}
+&amp;LL(x_1,\ldots,x_n;\boldsymbol{\theta})=\sum_{i=1}^n \log \left( \frac{1}{x_i\sqrt{2\pi}\sigma}\exp \left( -\frac{(\log(x_i)-\mu)^2}{2\sigma^2}\right) \right)\\
+&amp;=-n\log(\sqrt{2\pi})-n\log(\sigma)-\sum_{i=1}^n\log(x_i)-\sum_{i=1}^n\frac{(\log(x_i)-\mu)^2}{2\sigma^2}
+\tag{3.14}
+\end{align}\]</span></p>
+<p>Pour maximiser cette vraisemblance par rapport à <span class="math inline">\(\mu\)</span>, on cherche à résoudre l’équation suivante, en suivant des étapes similaires à celles explicitées pour la loi normale :</p>
+<p><span class="math display" id="eq:edpLN">\[\begin{align}
+&amp;\frac{\partial LL}{\partial \mu}=0 \iff -0-0-0-\sum_{i=1}^n -2 \frac{\log(x_i)-\mu}{2\sigma^2}=0 \\
+\iff &amp;\mu=\frac{1}{n}\sum_{i=1}^n \log(x_i) = \overline{\log(x)}\\
+\tag{3.15}
+\end{align}\]</span></p>
+<p>L’estimateur du paramètre <span class="math inline">\(\mu\)</span> est cette fois différent de ce que l’on obtenait par la méthode des moments. Son expression est assez intuitive puisqu’on estime <span class="math inline">\(\mu\)</span> en calculant la moyenne empirique du logarithme des données, ce qui est cohérent avec la défnition d’une loi log-normale.</p>
+<p>On peut procéder de façon similaire pour l’estimateur de <span class="math inline">\(\sigma\)</span>, et on obtient:</p>
+<p><span class="math display" id="eq:edpLN2">\[\begin{align}
+&amp;\frac{\partial LL}{\partial \sigma}=0 \iff -0- \frac{n}{\sigma}-\sum_{i=1}^n \frac{\left(\log(x_i)-\overline{\log(x)}\right)^2}{2} \times \frac{-2}{\sigma^3}=0 \\
+\iff &amp; \frac{\sum_{i=1}^n \left(\log(x_i)-\overline{\log(x)}\right)^2}{\sigma^3}=\frac{n}{\sigma} \iff  \sigma^2=\frac{\sum_{i=1}^n \left(\log(x_i)-\overline{\log(x)}\right)^2}{n} \\
+\iff &amp;\sigma=\sqrt{\frac{1}{n}\sum_{i=1}^n \left(\log(x_i)-\overline{\log(x)}\right)^2 }
+\tag{3.16}
+\end{align}\]</span></p>
+<p>Comme pour <span class="math inline">\(\mu\)</span>, l’estimateur du paramètre <span class="math inline">\(\sigma\)</span> est différent de ce que l’on obtenait par la méthode des moments, et correspond à l’écart-type empirique du logarithme des données, ce qui est intuitif.</p>
+</div>
+<div id="exemple-3-estimation-des-paramètres-dune-loi-uniforme-1" class="section level4 hasAnchor" number="3.1.3.3">
+<h4><span class="header-section-number">3.1.3.3</span> Exemple 3 : estimation des paramètres d’une loi uniforme<a href="inférence.html#exemple-3-estimation-des-paramètres-dune-loi-uniforme-1" class="anchor-section" aria-label="Anchor link to header"></a></h4>
+<p>Soit <span class="math inline">\((x_1,\ldots,x_n)\)</span> un échantillon <em>iid</em> réalisation d’une variable aléatoire <span class="math inline">\(X\)</span> suivant une loi uniforme <span class="math inline">\(U(a,b)\)</span>. La log-vraisemblance s’écrit dans ce cas :</p>
+<p><span class="math display" id="eq:EmvU">\[\begin{equation}
+LL(x_1,\ldots,x_n;\boldsymbol{\theta})=
+\sum_{i=1}^n \log \left( \frac{1}{b-a} \right)=
+n \log \left( \frac{1}{b-a} \right)
+\tag{3.17}
+\end{equation}\]</span></p>
+<p>Maximiser la vraisemblance revient à minimiser <span class="math inline">\(b-a\)</span>, ce qui est obtenu avec <span class="math inline">\(a=\min(x_1,\ldots,x_n)\)</span> et <span class="math inline">\(b=\max(x_1,\ldots,x_n)\)</span>. En effet, si l’on choisissait une quelconque valeur <span class="math inline">\(b&lt;\max(x_1,\ldots,x_n)\)</span>, alors la vraisemblance serait nulle car il y aurait au moins une observation supérieure à la borne supérieure (et de même pour la borne inférieure).</p>
+<p>Par rapport à l’estimateur des moments, l’estimateur du maximum de vraisemblance possède l’avantage de ne pas conduire à des estimations incompatibles avec les observations. Malgré cela, il reste un estimateur de piètre qualité car il est biaisé: en effet, si l’on a observé un échantillon <span class="math inline">\((x_1,\ldots,x_n)\)</span>, alors on est sûr que la borne supérieure <span class="math inline">\(b\)</span> de la loi uniforme est supérieure ou égale au maximum observé, et utiliser ce maximum comme estimateur conduit à une tendance à la sous-estimation de la vraie valeur de <span class="math inline">\(b\)</span>. Des estimateurs plus efficaces ont été proposés dans la littérature. Le problème d’estimer les bornes d’une distribution uniforme n’est en effet pas seulement didactique, et trouve sa source dans un problème bien réel: durant la seconde guerre mondiale, les forces alliées ont cherché à estimer le nombre de tanks <span class="math inline">\(N\)</span> que possédaient les forces allemandes. Pour cela, les alliés ont utilisé les numéros de série observés sur des tanks capturés : si l’on admet que les tanks sont capturés « au hasard », les numéros de séries suivent une distribution uniforme discrète entre 1 et <span class="math inline">\(N\)</span>, et estimer le nombre de tanks revient donc à estimer la borne supérieure de cette distribution (voir <a href="https://en.wikipedia.org/wiki/German_tank_problem">cet article wikipedia</a> pour plus de détails).</p>
+</div>
 </div>
 <div id="autres-méthodes-destimation" class="section level3 hasAnchor" number="3.1.4">
 <h3><span class="header-section-number">3.1.4</span> Autres méthodes d’estimation<a href="inférence.html#autres-méthodes-destimation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
