@@ -52,12 +52,37 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 
 
 
 <style type="text/css">
   
   div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
 </style>
 
 <link rel="stylesheet" href="style.css" type="text/css" />
@@ -135,11 +160,11 @@
 <li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode du maximum de vraisemblance</a></li>
 <li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#autres-méthodes-destimation"><i class="fa fa-check"></i><b>3.1.4</b> Autres méthodes d’estimation</a></li>
 </ul></li>
-<li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Estimation de débits caractéristiques</a>
+<li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Applications hydrologiques</a>
 <ul>
-<li class="chapter" data-level="3.2.1" data-path="inférence.html"><a href="inférence.html#quantiles-et-périodes-de-retour"><i class="fa fa-check"></i><b>3.2.1</b> Quantiles et périodes de retour</a></li>
-<li class="chapter" data-level="3.2.2" data-path="inférence.html"><a href="inférence.html#calcul-des-débits-caractéristiques"><i class="fa fa-check"></i><b>3.2.2</b> Calcul des débits caractéristiques</a></li>
-<li class="chapter" data-level="3.2.3" data-path="inférence.html"><a href="inférence.html#contrôle-et-validation"><i class="fa fa-check"></i><b>3.2.3</b> Contrôle et Validation</a></li>
+<li class="chapter" data-level="3.2.1" data-path="inférence.html"><a href="inférence.html#sec:T"><i class="fa fa-check"></i><b>3.2.1</b> La notion de période de retour</a></li>
+<li class="chapter" data-level="3.2.2" data-path="inférence.html"><a href="inférence.html#sec:QTcalcul"><i class="fa fa-check"></i><b>3.2.2</b> Chaîne de traitement pour l’estimation d’une probabilité ou d’un quantile</a></li>
+<li class="chapter" data-level="3.2.3" data-path="inférence.html"><a href="inférence.html#sec:QTvalid"><i class="fa fa-check"></i><b>3.2.3</b> Contrôle et Validation</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="incertitudes.html"><a href="incertitudes.html"><i class="fa fa-check"></i><b>4</b> Incertitudes</a>
@@ -456,7 +481,7 @@ Figure 2.8: Illustration du théorème des valeurs extrêmes.
 Figure 2.9: Exemples de densités (gauche) et de fonctions de répartition (droite) pour la loi GPD.
 </p>
 </div>
-<p>Par rapport à l’échantillonnage par la méthode MAXAN, l’échantillonnage SUPSEUIL présente l’avantage intéressant de pouvoir s’intéresser au processus d’occurrence des crues. Ainsi, si l’on considère la Figure <a href="#fig:MAXANvsSUPSEUIL"><strong>??</strong></a>), il est possible de dénombrer le nombre annuel d’événements de crue. Cette variable, que nous noterons <span class="math inline">\(N\)</span>, est en général modélisée à l’aide d’une <strong>loi de Poisson</strong> notée <span class="math inline">\(\mathcal{P}(\tau)\)</span>. Le paramètre <span class="math inline">\(\tau\)</span> de la loi de Poisson est appelé le <strong>taux d’occurrence</strong>. La loi de Poisson possède les caractéristiques suivantes :</p>
+<p>Par rapport à l’échantillonnage par la méthode MAXAN, l’échantillonnage SUPSEUIL présente l’avantage intéressant de pouvoir s’intéresser au processus d’occurrence des crues. Ainsi, si l’on considère la Figure <a href="données-et-statistiques-descriptives.html#fig:MAXANvsSUPSEUIL">1.5</a>), il est possible de dénombrer le nombre annuel d’événements de crue. Cette variable, que nous noterons <span class="math inline">\(N\)</span>, est en général modélisée à l’aide d’une <strong>loi de Poisson</strong> notée <span class="math inline">\(\mathcal{P}(\tau)\)</span>. Le paramètre <span class="math inline">\(\tau\)</span> de la loi de Poisson est appelé le <strong>taux d’occurrence</strong>. La loi de Poisson possède les caractéristiques suivantes :</p>
 <p><span class="math display" id="eq:Poisson">\[\begin{align}
 &amp;\Pr(N=k)= \exp(-\tau) \frac{\tau^k}{k!}\\
 &amp;\Pr(N\leq k)= \exp(-\tau) \sum_{i=0}^{k}\frac{\tau^i}{i!}\\
