@@ -19,6 +19,8 @@ github-repo: benRenard/HydroStats
 
 Mettre le tableau quelle loi pour quelle variable (dans le diapo aussi ?)
 
+MAXAN vs. POT dans le poly
+
 Insister plus sur les definitions et les usages QMNA - VCN3.
 
 package [HydroPortailStats](https://github.com/benRenard/HydroPortailStats) [@R-HydroPortailStats]

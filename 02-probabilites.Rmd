@@ -144,7 +144,7 @@ De ces deux définitions découlent quelques grandeurs caractéristiques de la v
 
 ### Distribution d’une variable aléatoire continue
 
-Les notions de loi de probabilité et de fonction de répartition décrites précédemment peuvent se généraliser au cas d’une variable continue, avec quelques différences liées au passage du discret au continu. Nous allons commencer cette fois ci par définir la distribution d’une variable aléatoire continue X comme la donnée d’une **fonction de répartition** $F$, telle que $F(x)=\Pr(X \leq x)$. La **densité de probabilité** de $X$ sera alors la fonction $f$ telle que : $f(x)=\int_{-\infty}^{x}F(u)\text{d} u$. En d’autres termes, la densité $f$ est la dérivée de la fonction de répartition $F$ (Figure \@ref(fig:pdf)).
+Les notions de loi de probabilité et de fonction de répartition décrites précédemment peuvent se généraliser au cas d’une variable continue, avec quelques différences liées au passage du discret au continu. Nous allons commencer cette fois-ci par définir la distribution d’une variable aléatoire continue X comme la donnée d’une **fonction de répartition** $F$, telle que $F(x)=\Pr(X \leq x)$. La **densité de probabilité** de $X$ sera alors la fonction $f$ telle que : $f(x)=\int_{-\infty}^{x}F(u)\text{d} u$. En d’autres termes, la densité $f$ est la dérivée de la fonction de répartition $F$ (Figure \@ref(fig:pdf)).
 
 ```{r pdf, echo=FALSE, fig.align='center', fig.asp=0.75, fig.cap="Densité de probabilité (haut) et fonction de répartition (bas) pour une variable aléatoire continue.", out.width='75%',warning=FALSE}
 DF=data.frame(x=seq(0.01,2.5,0.01)) %>% 
@@ -181,11 +181,12 @@ Dans le cas continu, on voit ainsi apparaître une analogie entre la probabilit�
 
 Une densité de probabilité est nécessairement une fonction positive (ou nulle), dont l’aire totale sous la courbe vaut 1. Par contre, rien n’interdit que certaines valeurs  soient supérieures à 1 : en effet, la fonction $f$ ne représente pas une probabilité, mais une densité (d’où son nom !). La fonction de répartition est quant à elle une fonction croissante entre 0 et 1.
 
+Lorsque la fonction de répartition est inversible (ce qui est le cas pour toutes les distributions continues décrites dans ce document), on peut définir la **fonction quantile** comme $Q(p)=F^{-1}(p)$. Le **quantile d’ordre $p$**, noté $x_p$, est donc définit par $x_p=Q(p)$. La fonction quantile donne la valeur associée à une probabilité au non-dépassement, alors que la fonction de répartition donne la probabilité au non-dépassement associée à une valeur. Graphiquement, la fonction quantile est obtenue en inversant simplement les axes de la fonction de répartition.
+
 A partir de la densité de probabilité, il est possible de définir les mêmes grandeurs caractéristiques que dans le cas discret, en remplaçant les sommes par des intégrales :
 
 * L’**espérance**, $E(X)=\int_{-\infty}^{+\infty}x f(x)\text{d}x$
-* La **variance**, $Var(X)=\int_{-\infty}^{+\infty}(x-E(X))^2 f(x)\text{d}x$, et l’**écart type**, $\sigma(X)=\sqrt{\left( Var(X) \right)}$
-* Le **quantile d’ordre $p$**, noté $x_p$, qui vérifie $F(x_p)=p$. De manière équivalente, le quantile d’ordre $p$ est égal à l’inverse de la fonction de répartition prise en $p$, $x_p=F^{-1}(p)$. 
+* La **variance**, $Var(X)=\int_{-\infty}^{+\infty}(x-E(X))^2 f(x)\text{d}x$, et l’**écart type**, $\sigma(X)=\sqrt{\left( Var(X) \right)}$ 
 * Les **moments d’ordre $k$**, $\mu_k(X)=\int_{-\infty}^{+\infty}x^k f(x)\text{d}x$. Si $k=1$, on reconnaît l’espérance.
 * Les **moments centrés d’ordre $k$**, $\mu^\prime_k(X)=\int_{-\infty}^{+\infty}(x-E(X))^k f(x)\text{d}x$. Si $k=2$, on reconnaît la variance.
 
@@ -202,6 +203,7 @@ La loi normale, notée $\mathcal{N}(\mu,\sigma)$, possède les propriétés suiv
 \begin{align}
 &f(x)=\frac{1}{\sqrt{2\pi}\sigma}\exp \left( -\frac{(x-\mu)^2}{2\sigma^2}\right) \\
 &F(x)=\int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d'expression analytique)}\\
+&Q(p)= F^{-1}(p) \text{ (pas d'expression analytique)}\\
 &\sigma >0 \\
 &E(X)=\mu\\
 &Var(X)=\sigma^2
@@ -266,6 +268,8 @@ La loi log-normale, notée $\mathcal{LN}(\mu,\sigma)$, possède les propriétés
 \begin{align}
 &f(x)=\frac{1}{x\sqrt{2\pi}\sigma}\exp \left( -\frac{(\log(x)-\mu)^2}{2\sigma^2}\right) \text{ si } x > 0 \text{ (0 sinon)} \\
 &F(x)=\int_{-\infty}^{x}f(u)\text{d}u \text{ (pas d'expression analytique)}\\
+&Q(p)= F^{-1}(p) \text{ (pas d'expression analytique)}
+\\
 &x>0, \sigma >0 \\
 &E(X)=\exp(\mu+\sigma^2/2)\\
 &Var(X)=[\exp(\sigma^2)-1]\exp(2\mu+\sigma^2)
@@ -307,6 +311,7 @@ La **loi de Gumbel**, notée $Gu(\mu,\lambda)$, est  la première loi des valeu
 \begin{align}
 &f(x)=\frac{1}{\lambda}\exp \left( -\frac{x-\mu}{\lambda} -\exp \left( -\frac{x-\mu}{\lambda} \right) \right) \\
 &F(x)=\exp \left( - \exp \left( -\frac{x-\mu}{\lambda} \right) \right)\\
+&Q(p)= \mu- \lambda \log(-\log(p))\\
 &\lambda >0 \\
 &E(X)=\mu + \gamma \lambda, \gamma \approx 0.5772 \text{ (constante d'Euler-Mascheroni)}\\
 &Var(X)=\frac{\pi^2}{6}\lambda^2
@@ -319,6 +324,7 @@ La **loi généralisée des valeurs extrêmes**, notée $GEV(\mu,\lambda,\xi)$,�
 &\text{Soit } z=1-\frac{\xi(x-\mu)}{\lambda} \\
 &f(x)= \frac{1}{\lambda} z^{\frac{1}{\xi}-1} \exp \left( - z^{\frac{1}{\xi}}\right) \text{ si } z > 0 \text{ (0 sinon)}\\
 &F(x)=\exp \left( - z^{\frac{1}{\xi}}\right) \text{ si } z > 0 \\
+&Q(p)= \mu+\frac{\lambda}{\xi} \left( 1-(-\log(p))^\xi \right)\\
 &z>0,\lambda >0,\xi \neq 0 \\
 &E(X)=\mu + \frac{\lambda}{\xi} \left( 1-\Gamma(\xi+1)\right) \text{ (existe seulement si } \xi> -1 \text{)}\\
 &Var(X)= \left(\frac{\lambda}{\xi}\right)^2 \left( \Gamma(2\xi+1)-\Gamma^2(\xi+1)\right) \text{ (existe seulement si } \xi> -\frac{1}{2} \text{)}
@@ -395,6 +401,7 @@ La **loi exponentielle**, notée $Exp(x_0,\lambda)$, est une distribution à deu
 \begin{align}
 &f(x)=\frac{1}{\lambda}\exp \left( -\frac{x-x_0}{\lambda} \right) \text{ si } x \geq x_0 \text{ (0 sinon)} \\
 &F(x)=1-\exp \left( -\frac{x-x_0}{\lambda} \right) \text{ si } x \geq x_0 \text{ (0 sinon)} \\
+&Q(p)= x_0-\lambda \log(1-p)\\
 &x \geq x_0,\lambda >0 \\
 &E(X)=x_0 +  \lambda \\
 &Var(X)=\lambda^2
@@ -407,6 +414,7 @@ La **loi de Pareto généralisée**, notée $GPD(x_0,\lambda,\xi)$, généralis
 &\text{Soit } z=1-\frac{\xi(x-x_0)}{\lambda} \\
 &f(x)= \frac{1}{\lambda} z^{\frac{1}{\xi}-1} \text{ si } x \geq x_0 \text{ et } z > 0  \text{ (0 sinon)}\\
 &F(x)=1 - z^{\frac{1}{\xi}} \text{ si } x  \geq x_0 \text{ et } z > 0   \\
+&Q(p)= x_0 +\frac{\lambda}{\xi} \left( 1-(1-p)^\xi \right)\\
 &x  \geq x_0, z>0,\lambda >0,\xi \neq 0 \\
 &E(X)=x_0 + \frac{\lambda}{1+\xi} \text{ (existe seulement si } \xi> -1 \text{)}\\
 &Var(X)= \frac{\lambda^2}{(1+\xi)^2(1+2\xi)} \text{ (existe seulement si } \xi> -\frac{1}{2} \text{)}
@@ -482,7 +490,7 @@ print(final)
 L’utilisation du couple loi de Poisson + loi GPD pour la modélisation des dépassements de seuil (échantillonnage SUPSEUIL) est justifiée par une relation forte avec l’utilisation de la loi GEV pour les maxima (échantillonnage MAXAN). En effet, il est possible de démontrer que si le processus d’occurrence suit une loi de Poisson $\mathcal{P}(\tau)$ et le processus de dépassement du seuil une loi $GPD(x_0,\lambda_{GPD},\xi_{GPD})$ (échantillonnage SUPSEUIL), ces deux variables étant supposées indépendantes, alors le maximum annuel suit une loi $GEV(\mu,\lambda_{GEV},\xi_{GEV})$ (MAXAN). De plus, les paramètres des distributions sont liés par les relations suivantes :
 
 \begin{align}
-\xi_{GEV} &= \xi_{GPD} \\
+\xi_{GEV} &= \xi_{GPD} = \xi\\
 \lambda_{GEV} &= \lambda_{GPD} \times \tau^{-\xi}\\
 \mu &= x_0 + \frac{\lambda_{GPD}(1-\tau^{-\xi})}{\xi}
 (\#eq:GEVGPD)
