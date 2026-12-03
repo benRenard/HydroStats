@@ -52,8 +52,6 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-<script src="libs/kePrint-0.0.1/kePrint.js"></script>
-<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
 
 
 
@@ -160,11 +158,11 @@ div.csl-indent {
 <li class="chapter" data-level="3.1.3" data-path="inférence.html"><a href="inférence.html#estimation-par-la-méthode-du-maximum-de-vraisemblance"><i class="fa fa-check"></i><b>3.1.3</b> Estimation par la méthode du maximum de vraisemblance</a></li>
 <li class="chapter" data-level="3.1.4" data-path="inférence.html"><a href="inférence.html#autres-méthodes-destimation"><i class="fa fa-check"></i><b>3.1.4</b> Autres méthodes d’estimation</a></li>
 </ul></li>
-<li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Estimation de débits caractéristiques</a>
+<li class="chapter" data-level="3.2" data-path="inférence.html"><a href="inférence.html#sec:QT"><i class="fa fa-check"></i><b>3.2</b> Applications hydrologiques</a>
 <ul>
-<li class="chapter" data-level="3.2.1" data-path="inférence.html"><a href="inférence.html#quantiles-et-périodes-de-retour"><i class="fa fa-check"></i><b>3.2.1</b> Quantiles et périodes de retour</a></li>
-<li class="chapter" data-level="3.2.2" data-path="inférence.html"><a href="inférence.html#calcul-des-débits-caractéristiques"><i class="fa fa-check"></i><b>3.2.2</b> Calcul des débits caractéristiques</a></li>
-<li class="chapter" data-level="3.2.3" data-path="inférence.html"><a href="inférence.html#contrôle-et-validation"><i class="fa fa-check"></i><b>3.2.3</b> Contrôle et Validation</a></li>
+<li class="chapter" data-level="3.2.1" data-path="inférence.html"><a href="inférence.html#sec:T"><i class="fa fa-check"></i><b>3.2.1</b> La notion de période de retour</a></li>
+<li class="chapter" data-level="3.2.2" data-path="inférence.html"><a href="inférence.html#sec:QTcalcul"><i class="fa fa-check"></i><b>3.2.2</b> Calcul des débits caractéristiques</a></li>
+<li class="chapter" data-level="3.2.3" data-path="inférence.html"><a href="inférence.html#sec:QTvalid"><i class="fa fa-check"></i><b>3.2.3</b> Contrôle et Validation</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="4" data-path="incertitudes.html"><a href="incertitudes.html"><i class="fa fa-check"></i><b>4</b> Incertitudes</a>
@@ -415,29 +413,87 @@ n \log \left( \frac{1}{b-a} \right)
 </div>
 </div>
 <div id="sec:QT" class="section level2 hasAnchor" number="3.2">
-<h2><span class="header-section-number">3.2</span> Estimation de débits caractéristiques<a href="inférence.html#sec:QT" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<div id="quantiles-et-périodes-de-retour" class="section level3 hasAnchor" number="3.2.1">
-<h3><span class="header-section-number">3.2.1</span> Quantiles et périodes de retour<a href="inférence.html#quantiles-et-périodes-de-retour" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<h2><span class="header-section-number">3.2</span> Applications hydrologiques<a href="inférence.html#sec:QT" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Une fois les paramètres estimés comme présenté dans la section précédente, on obtient une distribution estimée qui peut être utilisée de manière immédiate pour répondre à de nombreuses questions pratiques. Par exemple, pour la déclaration d’un arrêté de catastrophe naturelle suite à une crue, on souhaite savoir quelle est la probabilité d’occurence du débit de <span class="math inline">\(1000\)</span> <span class="math inline">\(m^3.s^{-1}\)</span> qui a été atteint : on pourra simplement utiliser la fonction de répartition estimée pour calculer la probabilité au non-dépassement <span class="math inline">\(F(1000)\)</span>, ou de manière équivalente la probabilité au dépassement <span class="math inline">\(1-F(1000)\)</span>. On déclarera l’arrêté de catastrophe naturelle si cette dernière probabilité est suffisamment faible. Autre example, on souhaite dimensionner un ouvrage pour qu’il résiste à crue extrême de probabilité au dépassement <span class="math inline">\(0.01\)</span> : on pourra trouver le débit correspondant grâce à la fonction quantile en calculant <span class="math inline">\(Q(1-0.01)=Q(0.99)\)</span>.</p>
+<p>L’objectif de cette section est de détailler ce type d’application à des problématiques hydrologiques. En particulier, la section décrira les usages spécifiques à l’hydrologie et insistera sur les pièges à éviter dans le calcul et surtout l’interprétation des probabilité ou des quantiles.</p>
+<p>Cette section est organisée de la manière suivante. La section <a href="inférence.html#sec:T">3.2.1</a> définit le concept de <strong>période de retour</strong> qui est abondamment utilisé en hydrologie (et plus généralement, dans de nombreux domaines liés à la gestion du risque). La section <a href="inférence.html#sec:QTcalcul">3.2.2</a> résume les différentes étapes précédant le <strong>calcul de débits caractéristiques</strong>. Enfin, la section <a href="inférence.html#sec:QTvalid">3.2.3</a> discute du <strong>contrôle</strong> et de la <strong>validation</strong> des estimations effectuées.</p>
+<div id="sec:T" class="section level3 hasAnchor" number="3.2.1">
+<h3><span class="header-section-number">3.2.1</span> La notion de période de retour<a href="inférence.html#sec:T" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>Dans le domaine de l’hydrologie, et plus généralement dans celui de la gestion des risques, la notion de probabilité au non-dépassement est souvent remplacée par la notion de <strong>période de retour</strong>. Par exemple, pour la déclaration d’un arrêté de catastrophe naturelle, on cherche à savoir si l’événément est <strong>décénnal</strong> (période de retour 10 ans), ce qui correspond à une probabilité de dépassement de <span class="math inline">\(1/10\)</span>. Pour le dimensionnement d’un ouvrage, on peut chercher à estimer la crue <strong>centennale</strong> (période de retour 100 ans), c’est à dire le qui a une probabilité de dépassement de <span class="math inline">\(1/100\)</span>.</p>
+<p>A l’origine, ce concept est issu de la théorie du renouvellement (<span class="citation">Cox (<a href="#ref-Cox1966">1966</a>)</span>), et est défini comme l’espérance mathématique du temps d’attente jusqu’à la prochaine panne d’un composant. Appliquée au contexte des quantiles de crue, par exemple, la période de retour <span class="math inline">\(T\)</span> relative à un débit <span class="math inline">\(x\)</span> est donc définie comme l’espérance du temps d’attente jusqu’au prochain dépassement de <span class="math inline">\(x\)</span>. Appliquée au contexte des quantiles d’étiage, la période de retour <span class="math inline">\(T\)</span> relative à un débit <span class="math inline">\(x\)</span> est définie comme l’espérance du temps d’attente jusqu’au prochain non-dépassement de <span class="math inline">\(x\)</span>.</p>
+<p>En hydrologie des crues, l’interprétation donnée à la notion de période de retour est la suivante : la période de retour <span class="math inline">\(T\)</span> d’un événement est la durée <em>moyenne</em> qui sépare deux crues supérieures ou égales à cet événement. Inversement, une crue de période de retour <span class="math inline">\(T\)</span> est une crue qui, <em>en moyenne</em>, est égalée ou dépassée toutes les <span class="math inline">\(T\)</span> unités de temps. Nous verrons cependant ultérieurement que, dans certaines situations (cas non-stationnaire), cette interprétation n’est pas équivalente à la définition originelle de la période de retour.</p>
+<p>En général, l’unité de temps est l’année, et des relations simples lient les probabilités de non-dépassement et les périodes de retour. Pour simplifier, on pourra retenir qu’une valeur de période de retour <span class="math inline">\(T\)</span> ans à une probabilité <span class="math inline">\(1/T\)</span> d’être dépassée chaque année, soit une probabilité de non-dépassement de <span class="math inline">\(1-1/T\)</span>. La crue décennale (<span class="math inline">\(T=10\)</span> ans) a ainsi une probabilité annuelle de dépassement de 0.1, soit une probabilité de non-dépassement de 0.9.</p>
+<p>De manière plus mathématique, la relation liant probabilité au non-dépassement <span class="math inline">\(p\)</span> et période de retour <span class="math inline">\(T\)</span> est la suivante :</p>
+<p><span class="math display">\[1-p=\frac{1}{T}\]</span></p>
+<p>Cependant, cette formule générale doit être modifiée dans deux situations :</p>
+<ol style="list-style-type: decimal">
+<li>Lorsque la méthode d’échantillonnage ne conduit pas à sélectionner une valeur par an, il faut modifier cette relation pour introduire le nombre moyen de valeurs sélectionnées par an. Par exemple, dans le cas de l’échantillonnage SUPSEUIL conduisant à <span class="math inline">\(\tau\)</span> valeurs par an en moyenne, la relation devient :
+<span class="math display">\[1-p=\frac{1}{\tau T}\]</span></li>
+<li>Les deux équations données ci-dessus ne sont valables que lorsque les événements extrêmes correspondent à des valeurs élevées (ce qui est le cas des débits de crue typiquement). Mais ce n’est pas toujours le cas: un débit d’étiage extrême correspond à une valeur faible de débit. Dans ce cas, l’étiage décennal a une probabilité de non-dépassement (et non de dépassement !) de 0.1. Ceci implique qu’il faut remplacer <span class="math inline">\(1-p\)</span> par <span class="math inline">\(p\)</span> dans les deux équations précédentes.</li>
+</ol>
+<p>Il est bien important d’avoir conscience que malgré l’utilisation du terme “période”, il n’y a pas de périodicité déterministe dans l’occurrence des événements hydrologiques (voir <a href="https://www.youtube.com/watch?v=GGR_8FeWWmw">cette animation</a> pour une illustration). Il est par exemple tout à fait possible d’avoir plusieurs crues de période de retour 10 ans au cours de la même année. Il faut donc bien garder à l’esprit que la période de retour n’est rien d’autre qu’une probabilité transformée.</p>
+<p>Afin d’illustrer les pièges à éviter dans l’interprétation des périodes de retour, voici un quiz auquel il est possible de répondre en utilisant les élements fournis jusqu’ici dans ce document (les réponses seront données ultérieurement) :</p>
+<ol style="list-style-type: decimal">
+<li>Quelle est la probabilité d’observer une crue décennale (ou plus) cette année, sachant qu’il n’y en a pas eu depuis 10 ans ?</li>
+<li>Quelle est la probabilité d’observer une crue décennale (ou plus) cette année, sachant qu’il y en a eu une l’année dernière ?</li>
+<li>Quelle est la probabilité d’observer au moins une crue décennale (ou plus) en 10 ans ?</li>
+<li>Je gère un aménagement à risque, qui aura une durée de vie de 80 ans. L’aménagement est dimensionné pour résister à une crue millénale, au-delà, il sera endommagé. Quelle est la probabilité que l’aménagement soit endommagé au cours de sa vie ?</li>
+<li>Je travaille pour la préfecture d’une région dans laquelle 10 communes sont inondables par toute crue supérieure à la décennale. En admettant que les crues surviennent de manière indépendante sur chaque commune, quelle est, chaque année, la probabilité de devoir faire face à au moins une inondation ?</li>
+<li>Je gère un parc de 10 aménagements à risque, qui auront tous une durée de vie de 80 ans. Tous les aménagements sont dimensionnés pour résister à une crue millénale, au-delà, ils seront endommagés. Quelle est la probabilité qu’au moins un de mes aménagements soit endommagé au cours de sa vie ?</li>
+</ol>
+<p>Pour finir, la difficulté à interpréter une période de retour augmente dans un contexte non-stationnaire, c’est à dire si la distribution des observations évolue avec le temps. La stationnarité des phénomènes hydrologiques reste aujourd’hui une hypothèse posée par la grande majorité des méthodes d’estimation, mais elle pourrait être remise en cause en cas de changements marqués dans le bassin versant (occupation du sol par exemple), ou en cas d’impact du changement climatique sur le régime des rivières. Dans ce contexte, l’interprétation « une crue décennale est dépassée en moyenne tous les 10 ans » n’a plus guère de sens, puisque la fréquence de dépassement va elle-même dépendre du temps ! Le problème vient ici de l’utilisation d’une moyenne temporelle (« tous les 10 ans » ), qui n’a de sens que si la distribution des crues n’évolue pas dans le temps. Par contre, la définition originale d’une période de retour (« espérance du temps d’attente jusqu’au prochain dépassement ») reste valable en un temps <span class="math inline">\(t\)</span> donné, car elle fait appel à une espérance mathématique (et non à une moyenne temporelle). De même, il est possible de calculer, en un temps <span class="math inline">\(t\)</span> donné, une probabilité annuelle de dépassement (cf. <span class="citation">Renard (<a href="#ref-Renard2008">2008</a>)</span> pour plus de détails).</p>
+<p>Concluons cette section en donnant les réponses aux questions posées en début de section :</p>
+<ol style="list-style-type: decimal">
+<li><em>Quelle est la probabilité d’observer une crue décennale (ou plus) cette année, sachant qu’il n’y en a pas eu depuis 10 ans ?</em></li>
+</ol>
+<p>Réponse: <span class="math inline">\(0.1\)</span>. Les crues surviennent indépendamment d’une année sur l’autre, le fait qu’il n’y en ait pas eu depuis longtemps ne change rien à la probabilité d’en observer une cette année.</p>
+<ol start="2" style="list-style-type: decimal">
+<li><em>Quelle est la probabilité d’observer une crue décennale (ou plus) cette année, sachant qu’il y en a eu une l’année dernière ?</em></li>
+</ol>
+<p>Réponse:  <span class="math inline">\(0.1\)</span>, pour les mêmes raisons !</p>
+<ol start="3" style="list-style-type: decimal">
+<li><em>Quelle est la probabilité d’observer au moins une crue décennale (ou plus) en 10 ans ?</em></li>
+</ol>
+<p>Réponse: Environ <span class="math inline">\(0.65\)</span>. Pour effectuer ce calcul, il est plus simple de calculer la probabilité de ne pas observer de crue décennale. Chaque année, cette dernière probabilité vaut <span class="math inline">\(0.9\)</span>. Les crues survenant de manière indépendante chaque année, la probabilité de ne pas observer de crue décennale sur <span class="math inline">\(10\)</span> ans vaut donc <span class="math inline">\(0.9^{10} \approx 0.35\)</span>. La probabilité d’en observer au moins une est donc de <span class="math inline">\(1-0.35 \approx 0.65\)</span>.</p>
+<ol start="4" style="list-style-type: decimal">
+<li><em>Je gère un aménagement à risque, qui aura une durée de vie de 80 ans. L’aménagement est dimensionné pour résister à une crue millénale, au-delà, il sera endommagé. Quelle est la probabilité que l’aménagement soit endommagé au cours de sa vie ?</em></li>
+</ol>
+<p>Réponse:  Environ <span class="math inline">\(0.077\)</span>. En suivant un raisonnement identique à celui ci-dessus, cette probabilité vaut <span class="math inline">\(1-0.999^{80}\)</span></p>
+<ol start="5" style="list-style-type: decimal">
+<li><em>Je travaille pour la préfecture d’une région dans laquelle 10 communes sont inondables par toute crue supérieure à la décennale. En admettant que les crues surviennent de manière indépendante sur chaque commune, quelle est, chaque année, la probabilité de devoir faire face à au moins une inondation ?</em></li>
+</ol>
+<p>Réponse:  Environ <span class="math inline">\(0.65\)</span>, le calcul étant le même que pour la troisième question. Dit autrement, du point de vue de la préfecture, la période de retour de l’événement “il y a une crue décennale quelque part sur au moins une de mes <span class="math inline">\(10\)</span> communes” vaut environ <span class="math inline">\(1/0.65\)</span>, soit environ… un an et demi !</p>
+<ol start="6" style="list-style-type: decimal">
+<li><em>Je gèrant un parc de 10 aménagements à risque, qui auront tous une durée de vie de 80 ans. Tous les aménagements sont dimensionnés pour résister à une crue millénale, au-delà, ils seront endommagés. Quelle est la probabilité qu’au moins un de mes aménagements soit endommagé au cours de sa vie ?</em></li>
+</ol>
+<p>Réponse:  Environ <span class="math inline">\(0.55\)</span>. Par un raisonnement similaire aux précédents, la formule est  <span class="math inline">\(1-(0.999^{80})^{10}\)</span></p>
+<p>Bien que parfois un peu trop simplistes (en particulier, l’aléa n’est généralement pas indépendant spatialement), ces exemples permettent d’illustrer le fait que l’exposition au risque est généralement répétée dans le temps et dans l’espace, ce qui demande d’aller au-delà de la simple notion de période de retour locale afin de réellement appréhender le risque. En particulier, le sentiment de sécurité associé à l’expression “événement millénal” peut-être trompeur quand on voit que, répété sur plusieur années et plusieurs sites, l’aléa a une chance sur deux de se matérialiser ! C’est en quelque sorte le paradoxe des événements rares: ils arrivent finalement souvent. La même idée peut être exprimée différemment : il y a chaque année plusieurs crues centennales quelque part dans le monde (voir <a href="https://www.youtube.com/watch?v=82pNS78bVbY">cette animation</a> pour une illustration); la probabilité de gagner au loto est infime, pourtant il y a un vainqueur chaque semaine.</p>
 </div>
-<div id="calcul-des-débits-caractéristiques" class="section level3 hasAnchor" number="3.2.2">
-<h3><span class="header-section-number">3.2.2</span> Calcul des débits caractéristiques<a href="inférence.html#calcul-des-débits-caractéristiques" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="sec:QTcalcul" class="section level3 hasAnchor" number="3.2.2">
+<h3><span class="header-section-number">3.2.2</span> Calcul des débits caractéristiques<a href="inférence.html#sec:QTcalcul" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 </div>
-<div id="contrôle-et-validation" class="section level3 hasAnchor" number="3.2.3">
-<h3><span class="header-section-number">3.2.3</span> Contrôle et Validation<a href="inférence.html#contrôle-et-validation" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="sec:QTvalid" class="section level3 hasAnchor" number="3.2.3">
+<h3><span class="header-section-number">3.2.3</span> Contrôle et Validation<a href="inférence.html#sec:QTvalid" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 
 </div>
 </div>
 </div>
 <h3>References<a href="references.html#references" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-Cox1966" class="csl-entry">
+Cox, D. R. 1966. <em>Renewal <span>Theory</span></em>. Edited by Dunod. Monographies <span>Dunod</span>. Paris: Dunod.
+</div>
 <div id="ref-Gelman2004" class="csl-entry">
 Gelman, A., J. B. Carlin, H. S. Stern, and D. B. Rubin. 2004. <em>Bayesian Data Analysis</em>. Edited by Chapman &amp; Hall. 2nd ed. Texts in <span>Statistical</span> <span>Science</span>. Chapman &amp; Hall.
 </div>
 <div id="ref-Hosking1997" class="csl-entry">
 Hosking, J. R. M., and J. R. Wallis. 1997. <em>Regional <span>Frequency</span> <span>Analysis</span>: An Approach Based on <span>L</span>-<span>Moments</span></em>. Cambridge, UK: Cambridge University Press.
 </div>
+<div id="ref-Renard2008" class="csl-entry">
+Renard, B. 2008. <span>“Détection Et Prise En Compte d’éventuels Impacts Du Changement Climatique Sur Les Extrêmes Hydrologiques En <span>France</span>.”</span> <em>La Houille Blanche</em>, no. 1: 109–17.
+</div>
 <div id="ref-Renard2016b" class="csl-entry">
-Renard, B. 2016a. <span>“Procédures Statistiques de La Banque <span>HYDRO</span> 3: Documentation Des Codes de Calcul.”</span> Edited by Irstea. Irstea.
+———. 2016a. <span>“Procédures Statistiques de La Banque <span>HYDRO</span> 3: Documentation Des Codes de Calcul.”</span> Edited by Irstea. Irstea.
 </div>
 <div id="ref-Renard2016" class="csl-entry">
 ———. 2016b. <span>“Procédures Statistiques de La Banque <span>HYDRO</span> 3: <span>Evaluation</span> Et Vérification Des Codes de Calcul.”</span> Edited by Irstea. Lyon: Irstea.
